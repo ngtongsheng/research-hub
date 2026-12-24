@@ -12,7 +12,7 @@
 }
 
 /* The whole page brings its own padding and has to sit where the app's window would put it. */
-.board:has(> .app) {
+.board:has(.app) {
   align-items: stretch;
   padding: 0;
 

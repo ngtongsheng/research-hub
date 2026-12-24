@@ -3,7 +3,7 @@
 Desktop app and browser extension for a personal research collection kept as notes in an Obsidian vault.
 
 "Research hub" runs on Windows and macOS. It shows the collected GitHub projects with search, category and tag
-filters, and opens each one on GitHub or its note in Obsidian.
+filters, and opens each one on GitHub or its note in Obsidian. Its "Sync all" button brings the notes up to date.
 
 ## Run
 
@@ -31,6 +31,18 @@ pnpm -C app tauri build
 - Mac: copy `app/src-tauri/target/release/bundle/macos/Research hub.app` to `/Applications`.
 
 The "macOS build" workflow (run by hand) checks that the Mac build still works.
+
+## Sync all
+
+The button runs `~/friday/bin/research-sync.mjs` and shows what happened:
+
+- refreshes stars, license and last commit of every GitHub project note;
+- turns saved posts that link a GitHub repo into notes, with the local model. When the model is not running, the posts
+  stay saved and the refresh still happens (on a Mac there are no saved posts and no local model).
+- leaves every other post for the `/research` skill.
+
+It needs Node, the `gh` CLI signed in (`gh auth login`) and the `~/friday` checkout; set `FRIDAY_ROOT` to use another
+checkout. A run can take many minutes.
 
 ## Browser extension
 
@@ -61,7 +73,8 @@ Saved pages are private: never add them to this repo.
 
 ## Data
 
-The app reads `~/vault/research/projects/*.md` and never writes to it. Set `VAULT_ROOT` to use another vault folder
-than `~/vault`. The notes are written by the `/research` skill; fix a category or tag in the note itself.
+The app only reads `~/vault/research/projects/*.md`. Set `VAULT_ROOT` to use another vault folder than `~/vault`. The
+notes are written by the `/research` skill and by the sync script that "Sync all" runs; fix a category or tag in the
+note itself.
 
 "Open note" needs Obsidian to know the vault: choose "Open folder as vault" on the vault folder once.

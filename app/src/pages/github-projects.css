@@ -5,6 +5,17 @@
   margin-bottom: 12px;
 }
 
+/* "Sync all": the right end of the toolbar, one width for both of its labels. */
+.github-projects-toolbar > .pill-button {
+  width: 120px;
+  margin-left: auto;
+  padding: 0;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
 .github-projects-notice {
   margin: 0 0 12px;
   font-size: 14px;

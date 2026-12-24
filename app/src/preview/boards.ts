@@ -12,6 +12,9 @@ export const BOARDS = {
   "detail-panel": 560,
   page: 1016,
   "page-nothing-to-show": 240,
+  "page-syncing": 320,
+  "page-synced": 320,
+  "page-sync-failed": 320,
 } as const;
 
 export type BoardName = keyof typeof BOARDS;

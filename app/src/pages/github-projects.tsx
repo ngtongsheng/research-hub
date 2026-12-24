@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DetailPanel } from "../components/detail-panel.tsx";
 import { FilterChip } from "../components/filter-chip.tsx";
 import { PillButton } from "../components/pill-button.tsx";
@@ -16,35 +16,61 @@ import {
 import { type LoadedProjects, loadProjects } from "../projects/load-projects.ts";
 import { openNote, openPage } from "../projects/open.ts";
 import type { Project } from "../projects/project.ts";
+import { syncAll } from "../projects/sync.ts";
 import "./github-projects.css";
 
 type Vault = { status: "loading" } | { status: "failed"; reason: string } | LoadedProjects;
 
 /** Reads the notes now and again whenever the window regains focus, so edits made in Obsidian appear. */
-function useVault(load: () => Promise<LoadedProjects>): Vault {
+function useVault(load: () => Promise<LoadedProjects>) {
   const [vault, setVault] = useState<Vault>({ status: "loading" });
+  // Only the latest read may land; an older, slower one is dropped.
+  const latest = useRef(0);
+  const reload = useCallback(() => {
+    const request = ++latest.current;
+    load().then(
+      (loaded) => request === latest.current && setVault(loaded),
+      (error: unknown) => request === latest.current && setVault({ status: "failed", reason: String(error) }),
+    );
+  }, [load]);
   useEffect(() => {
-    // Only the latest read may land; an older, slower one is dropped.
-    let latest = 0;
-    const reload = () => {
-      const request = ++latest;
-      load().then(
-        (loaded) => request === latest && setVault(loaded),
-        (error: unknown) => request === latest && setVault({ status: "failed", reason: String(error) }),
-      );
-    };
     reload();
     window.addEventListener("focus", reload);
     return () => {
-      latest += 1;
+      latest.current += 1;
       window.removeEventListener("focus", reload);
     };
-  }, [load]);
-  return vault;
+  }, [reload]);
+  return { vault, reload };
 }
 
-export function GithubProjects({ load = loadProjects }: { load?: () => Promise<LoadedProjects> }) {
-  const vault = useVault(load);
+type Sync = { status: "idle" | "running" } | { status: "done"; lines: string[] } | { status: "failed"; reason: string };
+
+/** One run of "Sync all" and its outcome, kept until the next one. */
+function useSync(run: () => Promise<string[]>, onEnd: () => void) {
+  const [sync, setSync] = useState<Sync>({ status: "idle" });
+  const start = () => {
+    setSync({ status: "running" });
+    run()
+      .then(
+        (lines) => setSync({ status: "done", lines }),
+        (error: unknown) =>
+          setSync({ status: "failed", reason: error instanceof Error ? error.message : String(error) }),
+      )
+      .finally(onEnd);
+  };
+  return { sync, start };
+}
+
+interface GithubProjectsProps {
+  load?: () => Promise<LoadedProjects>;
+  /** Resolves to the lines to show. */
+  runSync?: () => Promise<string[]>;
+}
+
+export function GithubProjects({ load = loadProjects, runSync = syncAll }: GithubProjectsProps) {
+  const { vault, reload } = useVault(load);
+  const { sync, start } = useSync(runSync, reload);
   const [filters, setFilters] = useState(NO_FILTERS);
   const [selected, setSelected] = useState<string | null>(null);
   const [openFailure, setOpenFailure] = useState<string | null>(null);
@@ -62,7 +88,23 @@ export function GithubProjects({ load = loadProjects }: { load?: () => Promise<L
           onChange={(query) => setFilters({ ...filters, query })}
           placeholder="name, tag or overview"
         />
+        <PillButton onClick={start} disabled={sync.status === "running"}>
+          {sync.status === "running" ? "Syncing…" : "Sync all"}
+        </PillButton>
       </search>
+      <div role="status">
+        {sync.status === "done" &&
+          sync.lines.map((line) => (
+            <p key={line} className="github-projects-notice">
+              {line}
+            </p>
+          ))}
+      </div>
+      {sync.status === "failed" && (
+        <p className="github-projects-notice" role="alert">
+          Sync failed: {sync.reason}
+        </p>
+      )}
       {openFailure && (
         <p className="github-projects-notice" role="alert">
           Could not open: {openFailure}

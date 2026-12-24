@@ -8,16 +8,18 @@ const PAGES = [{ id: "github-projects", label: "GitHub projects" }] as const;
 interface AppProps {
   /** Replaces the vault read, for the gallery. Must be a stable function. */
   load?: () => Promise<LoadedProjects>;
+  /** Replaces "Sync all", for the gallery. */
+  runSync?: () => Promise<string[]>;
 }
 
-export function App({ load }: AppProps) {
+export function App({ load, runSync }: AppProps) {
   return (
     <div className="app">
       <header className="app-header">
         <h1>Research hub</h1>
         <PageSwitcher pages={PAGES} current="github-projects" onSelect={() => {}} />
       </header>
-      <GithubProjects load={load} />
+      <GithubProjects load={load} runSync={runSync} />
     </div>
   );
 }
