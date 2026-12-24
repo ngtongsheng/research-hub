@@ -23,6 +23,8 @@ jobs:
           components: rustfmt
       - run: pnpm --dir app install --frozen-lockfile
       - run: pnpm --dir app check
+      - run: pnpm --dir app exec biome check --config-path=. ../extension
+      - run: node --test extension/test/*.test.mjs
       - run: pnpm --dir app typecheck
       - run: pnpm --dir app test
       - run: pnpm --dir app build

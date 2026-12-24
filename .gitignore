@@ -3,4 +3,7 @@ dist/
 target/
 runs/
 .env*
+research-samples/
+research-inbox/
+*.mhtml
 app/src-tauri/gen/

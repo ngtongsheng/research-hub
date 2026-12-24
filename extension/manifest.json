@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Research hub",
+  "version": "0.1.0",
+  "description": "Save a post to your research inbox.",
+  "minimum_chrome_version": "140",
+  "permissions": ["downloads"],
+  "background": { "service_worker": "background.js", "type": "module" }
+}
