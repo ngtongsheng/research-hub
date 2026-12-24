@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Invented Reddit page</title>
+  </head>
+  <body>
+    <main>
+      <shreddit-post permalink="/r/sample/comments/abc1/paper_boats/" post-title="Paper boats" author="sample_ada" post-type="gallery" content-href="https://www.reddit.com/gallery/abc1">
+        <div slot="credit-bar">
+          <a href="/r/sample/"><img src="__IMAGES__/icon.gif?w=48" width="24" alt="" />r/sample</a>
+          <span><shreddit-async-loader><shreddit-post-overflow-menu><button>...</button></shreddit-post-overflow-menu></shreddit-async-loader></span>
+        </div>
+        <div slot="post-media-container">
+          <img src="__IMAGES__/paper-boats-v0-boatone.gif?w=320" width="640" height="480" alt="" />
+          <img src="__IMAGES__/paper-boats-v0-boatone.gif?w=640" width="640" height="480" alt="" />
+          <zoomable-img><img src="__IMAGES__/boattwo.gif?w=1080" alt="" /></zoomable-img>
+        </div>
+        <shreddit-post-text-body slot="text-body">
+          <div dir="auto">
+            <p>Folded from
+              one sheet.</p>
+            <ul><li>No glue</li><li>No tape</li></ul>
+            <p>Guide: <a href="https://example.com/boats">here</a>, after <a href="/r/sample/comments/abc0/first_try/">my first try</a></p>
+          </div>
+        </shreddit-post-text-body>
+        <button>Share</button>
+      </shreddit-post>
+      <shreddit-comment-tree>
+        <shreddit-comment author="[deleted]" permalink="/r/sample/comments/abc1/comment/c1/">
+          <shreddit-comment author="sample_bo" permalink="/r/sample/comments/abc1/comment/c2/">
+            <div slot="comment"><p>Mine sank.</p><p>Try <a href="https://example.org/wax">wax</a></p></div>
+            <button>Reply</button>
+          </shreddit-comment>
+        </shreddit-comment>
+      </shreddit-comment-tree>
+      <shreddit-post permalink="/r/sample/comments/abc2/a_talk/" post-title="A talk on folding" author="sample_cy" post-type="link" content-href="https://example.net/talk">
+        <div slot="credit-bar"><a href="/r/sample/">r/sample</a></div>
+      </shreddit-post>
+      <shreddit-ad-post permalink="/user/sample_shop/comments/abc3/" promoted><div slot="credit-bar">Promoted</div></shreddit-ad-post>
+    </main>
+  </body>
+</html>

@@ -5,5 +5,19 @@
   "description": "Save a post to your research inbox.",
   "minimum_chrome_version": "140",
   "permissions": ["downloads"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.threads.com/*", "https://www.threads.net/*"],
+      "js": ["content/page-content.js", "content/adapters/threads.js", "content/save-button.js"]
+    },
+    {
+      "matches": ["https://www.facebook.com/*"],
+      "js": ["content/page-content.js", "content/adapters/facebook.js", "content/save-button.js"]
+    },
+    {
+      "matches": ["https://www.reddit.com/*"],
+      "js": ["content/page-content.js", "content/adapters/reddit.js", "content/save-button.js"]
+    }
+  ],
   "background": { "service_worker": "background.js", "type": "module" }
 }

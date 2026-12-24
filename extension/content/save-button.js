@@ -32,7 +32,8 @@
   // A constructed sheet, because a page's content security policy may refuse a style element.
   const style = new CSSStyleSheet();
   style.replaceSync(`
-    :host { display: inline-block; vertical-align: middle; }
+    /* Above the link some sites lay over a whole post. */
+    :host { display: inline-block; vertical-align: middle; position: relative; z-index: 1; }
     button {
       display: grid; place-items: center; width: 32px; height: 32px; padding: 0; cursor: pointer;
       color: #16211e; background: #ffffff; border: 2px solid #16211e; border-radius: 999px;
