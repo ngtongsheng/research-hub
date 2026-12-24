@@ -1,0 +1,58 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+  padding: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 12px;
+}
+
+.icon-tile {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-card);
+  background: var(--category);
+  color: var(--category-dark);
+}
+
+.icon-tile[data-selected="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* Stands in for the sidebar, so chips wrap as they do on the page. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 396px;
+  padding: 12px;
+  border: var(--border-frame) solid var(--ink);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips.divided {
+  padding-top: 10px;
+  border-top: 2px solid rgb(22 33 30 / 22%);
+}

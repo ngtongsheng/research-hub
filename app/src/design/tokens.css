@@ -1,0 +1,100 @@
+/* The approved look (design D): every colour, border and radius, plus the page base. */
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+
+:root {
+  color-scheme: light;
+
+  --page: #f1f3f1;
+  --ink: #16211e;
+  --surface: #ffffff;
+  --danger: #b3341a;
+
+  --border-frame: 5px;
+  --border-control: 2px;
+
+  --radius-card: 18px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+
+  --font: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+/* A category's fill and its dark shade, for anything that carries data-category. */
+[data-category="all"] {
+  --category: var(--surface);
+  --category-dark: var(--ink);
+}
+
+[data-category="coding-agents"] {
+  --category: #93d3bd;
+  --category-dark: #0f6b52;
+}
+
+[data-category="agent-frameworks"] {
+  --category: #ffcb52;
+  --category-dark: #8a5a00;
+}
+
+[data-category="mcp-and-skills"] {
+  --category: #a9c6f5;
+  --category-dark: #2b50a8;
+}
+
+[data-category="cli-and-terminal"] {
+  --category: #c9e29a;
+  --category-dark: #4d6b12;
+}
+
+[data-category="dev-tools"] {
+  --category: #f3b0a2;
+  --category-dark: #a8321a;
+}
+
+[data-category="local-inference"] {
+  --category: #d7c4f0;
+  --category-dark: #5b3a9e;
+}
+
+[data-category="speech-and-audio"] {
+  --category: #ffb98a;
+  --category-dark: #9a4a0c;
+}
+
+[data-category="image-and-video"] {
+  --category: #f5bcd9;
+  --category-dark: #9c2a66;
+}
+
+[data-category="apps"] {
+  --category: #9fdbe8;
+  --category-dark: #0e6678;
+}
+
+[data-category="other"] {
+  --category: #dfe5e1;
+  --category-dark: #4a5854;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
