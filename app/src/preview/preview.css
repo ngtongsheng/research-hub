@@ -5,7 +5,7 @@
   gap: 12px;
   padding: 16px;
 
-  h2 {
+  > h2 {
     margin: 0;
     font-size: 14px;
   }
@@ -44,6 +44,24 @@
   border: var(--border-frame) solid var(--ink);
   border-radius: var(--radius-panel);
   background: var(--surface);
+}
+
+/* The page's card column (1000px of its 1440px) and sidebar width. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 325px);
+  grid-auto-rows: minmax(200px, auto);
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+
+  > * {
+    width: 396px;
+  }
 }
 
 .chips {

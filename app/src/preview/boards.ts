@@ -7,6 +7,9 @@ export const BOARDS = {
   "filter-chips": 520,
   "page-switcher": 160,
   "pill-button": 160,
+  "project-cards": 720,
+  "project-card-edge-cases": 320,
+  "detail-panel": 560,
 } as const;
 
 export type BoardName = keyof typeof BOARDS;

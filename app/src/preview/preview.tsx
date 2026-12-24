@@ -5,10 +5,11 @@ import { type ComponentType, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BOARDS, type BoardName } from "./boards.ts";
 import { PRIMITIVE_BOARDS } from "./primitive-boards.tsx";
+import { PROJECT_BOARDS } from "./project-boards.tsx";
 import "../design/tokens.css";
 import "./preview.css";
 
-const VIEWS: Record<BoardName, ComponentType> = { ...PRIMITIVE_BOARDS };
+const VIEWS: Record<BoardName, ComponentType> = { ...PRIMITIVE_BOARDS, ...PROJECT_BOARDS };
 
 const isBoardName = (name: string): name is BoardName => Object.hasOwn(BOARDS, name);
 

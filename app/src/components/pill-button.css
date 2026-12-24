@@ -7,3 +7,9 @@
   color: var(--surface);
   font-weight: 700;
 }
+
+.pill-button[data-variant="outlined"] {
+  border: var(--border-control) solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}

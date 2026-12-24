@@ -91,6 +91,7 @@ function PillButtons() {
     <div className="row">
       <PillButton>Sync all</PillButton>
       <PillButton>Clear filters</PillButton>
+      <PillButton variant="outlined">Open note</PillButton>
     </div>
   );
 }
