@@ -16,7 +16,7 @@ pub struct NoteFile {
 #[serde(tag = "status", rename_all = "camelCase")]
 pub enum ProjectNotes {
     Missing { dir: String },
-    Found { notes: Vec<NoteFile> },
+    Found { dir: String, notes: Vec<NoteFile> },
 }
 
 // The frontend passes no path: the folder is fixed here. `async` keeps file reads off the main thread.
@@ -63,5 +63,8 @@ fn read_notes(dir: &Path) -> io::Result<ProjectNotes> {
             path: path.to_string_lossy().into_owned(),
         })
         .collect();
-    Ok(ProjectNotes::Found { notes })
+    Ok(ProjectNotes::Found {
+        dir: dir.to_string_lossy().into_owned(),
+        notes,
+    })
 }

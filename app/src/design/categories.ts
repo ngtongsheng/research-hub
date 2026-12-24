@@ -21,6 +21,12 @@ export const CATEGORIES = {
 
 export type CategoryId = keyof typeof CATEGORIES;
 
+export const CATEGORY_IDS = Object.keys(CATEGORIES).filter(isCategoryId);
+
+export function isCategoryId(value: unknown): value is CategoryId {
+  return typeof value === "string" && Object.hasOwn(CATEGORIES, value);
+}
+
 /** A category, or the choice that clears the category filter. */
 export type CategoryChoice = CategoryId | "all";
 

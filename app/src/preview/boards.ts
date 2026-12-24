@@ -7,9 +7,11 @@ export const BOARDS = {
   "filter-chips": 520,
   "page-switcher": 160,
   "pill-button": 160,
-  "project-cards": 720,
+  "project-cards": 880,
   "project-card-edge-cases": 320,
   "detail-panel": 560,
+  page: 1016,
+  "page-nothing-to-show": 240,
 } as const;
 
 export type BoardName = keyof typeof BOARDS;

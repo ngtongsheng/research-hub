@@ -1,0 +1,21 @@
+.app {
+  padding: 0 16px 16px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 60px;
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  nav {
+    margin-left: 10px;
+  }
+}

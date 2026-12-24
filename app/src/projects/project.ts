@@ -1,6 +1,6 @@
 // A project note's properties, narrowed from untrusted input. Contract: the vault's research/note-format.md.
 
-import { CATEGORIES, type CategoryId } from "../design/categories.ts";
+import { type CategoryId, isCategoryId } from "../design/categories.ts";
 
 export type Project = ReturnType<typeof toProject>;
 
@@ -42,9 +42,6 @@ const textOf = (value: unknown): string | null => (typeof value === "string" && 
 const tagOf = (value: unknown): string | null => (typeof value === "number" ? String(value) : textOf(value));
 
 const categoryId = (value: unknown): CategoryId => (isCategoryId(value) ? value : "other");
-
-const isCategoryId = (value: unknown): value is CategoryId =>
-  typeof value === "string" && Object.hasOwn(CATEGORIES, value);
 
 const starCount = (value: unknown): number | null =>
   typeof value === "number" && Number.isInteger(value) && value >= 0 ? value : null;
