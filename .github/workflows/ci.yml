@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: app/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: pnpm --dir app install --frozen-lockfile
+      - run: pnpm --dir app check
+      - run: pnpm --dir app typecheck
+      - run: pnpm --dir app test
+      - run: pnpm --dir app build
+      - run: cargo fmt --manifest-path app/src-tauri/Cargo.toml --check

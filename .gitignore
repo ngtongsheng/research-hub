@@ -3,3 +3,4 @@ dist/
 target/
 runs/
 .env*
+app/src-tauri/gen/
