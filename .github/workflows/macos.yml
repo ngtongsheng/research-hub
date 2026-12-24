@@ -1,10 +1,10 @@
 name: macOS build
 
-# Manual, plus one run when this file changes: macOS minutes cost more than Linux ones.
+# Manual, or on a release tag: macOS minutes cost more than Linux ones.
 on:
   workflow_dispatch:
   push:
-    paths: [.github/workflows/macos.yml]
+    tags: ["v*"]
 
 jobs:
   build:
