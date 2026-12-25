@@ -1,36 +1,42 @@
+# Owned by project-template: change it there. Steps of this repo belong in scripts/check.sh and scripts/audit.sh.
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [dev]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
 concurrency:
-  group: "ci-${{ github.ref }}"
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: "app/src-tauri"
+      - run: bash scripts/check.sh
+        shell: bash
+
+  audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          package_json_file: app/package.json
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: app/pnpm-lock.yaml
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt
-      - run: pnpm --dir app install --frozen-lockfile
-      - run: pnpm --dir app check
-      - run: pnpm --dir app exec biome check --config-path=. ../extension
-      - run: node --test extension/test/*.test.mjs
-      - run: pnpm --dir app typecheck
-      - run: pnpm --dir app test
-      - run: pnpm --dir app build
-      - run: cargo fmt --manifest-path app/src-tauri/Cargo.toml --check
+          workspaces: "app/src-tauri"
+      - run: cargo install cargo-deny --locked --version 0.22.3
+      - run: bash scripts/audit.sh
+        shell: bash

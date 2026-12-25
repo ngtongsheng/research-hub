@@ -1,5 +1,24 @@
 # research-hub
-Personal research collection kept as notes in an Obsidian vault. Global rules apply (`~/.agents/AGENTS.md`).
+Desktop app and browser extension for a personal research collection kept as notes in an Obsidian vault.
+
+<!-- template:start -->
+## Shared rules
+This block comes from `project-template`. Change it there; edits here are overwritten or block updates.
+
+- Checks: `bash scripts/check.sh` before every commit. CI runs the same script.
+- Dependencies: `bash scripts/audit.sh` looks for known security problems. It needs the network; run it before a release.
+- Scripts start as `bash scripts/<name>.sh`; the executable bit is not reliable on Windows.
+- Branches: work lands on the GitHub default branch. Where that is `dev`, `main` moves only at a release.
+- Release: steps and the manual list are in `docs/release.md`.
+- Structure: read `docs/architecture.md` before a change that touches more than one part; update it in the same change.
+- Decisions: `docs/decisions.md`, newest last. `## YYYY-MM-DD · Title`, then what was decided, then `Why:`. Optional lines:
+  `Rejected:` and `Replaced by:`. Never delete an old entry; add `Replaced by:`.
+- Shortcuts: one row in the table of `docs/debt.md`.
+- Secrets: never commit them. The hook in `.githooks` scans staged files; turn it on once per clone with
+  `git config core.hooksPath .githooks`.
+<!-- template:end -->
+
+Global rules apply (`~/.agents/AGENTS.md`).
 
 ## Layout
 - `app/`: Tauri 2 + React + TypeScript desktop app ("Research hub"). Rust in `app/src-tauri/`.

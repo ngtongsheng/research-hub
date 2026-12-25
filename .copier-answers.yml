@@ -1,0 +1,19 @@
+# Written by Copier. Do not edit by hand; change an answer with `copier update -d name=value`.
+_commit: 6b01774
+_src_path: gh:ngtongsheng/project-template
+audience: personal
+ci_os: windows-latest
+ci_tag_os: []
+copyright_holder: Tong Sheng Ng
+copyright_year: 2026
+default_branch: dev
+languages:
+- rust
+- node
+licence: mit
+node_dir: app
+project_name: research-hub
+rust_dir: app/src-tauri
+summary: Desktop app and browser extension for a personal research collection kept
+    as notes in an Obsidian vault.
+visibility: public
