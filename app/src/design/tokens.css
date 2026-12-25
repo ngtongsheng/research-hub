@@ -1,22 +1,12 @@
-/* What the library lacks, and the app's old names until the last part that uses them is gone. Values are only here. */
+/* What the library lacks. Values are only here. */
 
 :root {
-  --ink-inverse: var(--on-ink);
-  --divider: rgb(22 33 30 / 22%);
-  /* Behind a tag: on a category's colour, and on ink. */
-  --wash-tag: var(--surface);
-  --wash-tag-inverse: rgb(255 255 255 / 18%);
-
-  /* A category's ground, and its dark shade for frames and icons. */
-  --category-coding-agents: var(--green);
+  /* A category's ground where no hue of the library has it, and every category's dark shade for icons. */
   --category-coding-agents-dark: #0f6b52;
-  --category-agent-frameworks: var(--yellow);
   --category-agent-frameworks-dark: #8a5a00;
-  --category-mcp-and-skills: var(--blue);
   --category-mcp-and-skills-dark: #2b50a8;
   --category-cli-and-terminal: #c9e29a;
   --category-cli-and-terminal-dark: #4d6b12;
-  --category-dev-tools: var(--coral);
   --category-dev-tools-dark: #a8321a;
   --category-local-inference: #d7c4f0;
   --category-local-inference-dark: #5b3a9e;
@@ -26,26 +16,8 @@
   --category-image-and-video-dark: #9c2a66;
   --category-apps: #9fdbe8;
   --category-apps-dark: #0e6678;
-  --category-other: var(--track);
-  --category-other-dark: var(--ink-soft);
 
-  --text-tag: var(--text-small);
-  --text-label: var(--text-body);
-  --text-name: var(--text-large);
-  --text-page: var(--text-title);
-  --weight-text: var(--weight-body);
   --tracking-title: -0.02em;
-
-  --border-frame: 5px;
-  --radius-panel: var(--radius-card);
-
-  --gap-hair: var(--space-8);
-  --gap-chips: var(--space-8);
-  --gap-tight: var(--space-8);
-  --gap-group: var(--space-8);
-  --gap-wide: var(--space-8);
-  --pad-chip: var(--space-8);
-  --pad-window: var(--space-16);
 
   --width-search: 420px;
   --width-sidebar: 396px;

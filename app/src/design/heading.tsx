@@ -1,15 +1,12 @@
-// The app's name (page), and the name of what is shown in full (title).
+// The name of what is shown in full.
 
-import type { ReactNode } from "react";
 import "./base.css";
 import "./heading.css";
 
 interface HeadingProps {
-  level: "page" | "title";
-  children: ReactNode;
+  children: string;
 }
 
-export function Heading({ level, children }: HeadingProps) {
-  const Element = level === "page" ? "h1" : "h2";
-  return <Element className={`ui-heading ui-heading-${level}`}>{children}</Element>;
+export function Heading({ children }: HeadingProps) {
+  return <h2 className="ui-heading">{children}</h2>;
 }

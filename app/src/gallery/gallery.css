@@ -1,14 +1,11 @@
 /* The gallery's own layout. Parts get nothing from here. */
 
 .gallery-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap-tight);
-  padding: var(--pad-window) var(--pad-window) 0;
+  padding: 16px 16px 0;
 }
 
 .gallery-nav a {
-  padding: var(--gap-tight) var(--gap-wide);
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: inherit;
@@ -17,67 +14,32 @@
 
 .gallery-nav a[aria-current="page"] {
   background: var(--ink);
-  color: var(--surface);
+  color: var(--on-ink);
 }
 
-/* One column per theme. */
 .gallery-main {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: var(--gap-wide);
-  padding: var(--pad-window);
+  padding: 16px;
 }
 
 /* A theme's own ground: color-scheme on the box picks its side of every token. */
 .gallery-theme {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-wide);
-  min-width: 0;
-  padding: var(--pad-window);
+  flex: 1 1 0;
+  padding: 16px;
   border-radius: var(--radius-card);
   background: var(--page);
   color: var(--ink);
 }
 
 .gallery-theme > h1 {
-  margin: 0;
   font-size: var(--text-display);
-  font-weight: var(--weight-title);
-}
-
-.gallery-states {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--gap-wide);
 }
 
 .gallery-ground-surface {
-  padding: var(--pad-window);
+  padding: 16px;
   border-radius: var(--radius-card);
   background: var(--surface);
 }
 
 .gallery-state {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--gap-tight);
-  min-width: 0;
   max-width: 100%;
-  margin: 0;
-}
-
-/* For parts that take their container's width. */
-.gallery-state-stretch {
-  align-items: stretch;
-}
-
-.gallery-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--gap-tight);
 }

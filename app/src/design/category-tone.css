@@ -1,22 +1,22 @@
-/* What a part with a category tone paints with: its ground, and the dark shade for frame and icon. */
+/* What a part with a category tone paints with: its ground, and the dark shade for its icon. */
 
 .ui-tone-all {
-  --tone-ground: var(--surface);
+  --tone-ground: var(--page);
   --tone-dark: var(--ink);
 }
 
 .ui-tone-coding-agents {
-  --tone-ground: var(--category-coding-agents);
+  --tone-ground: var(--green);
   --tone-dark: var(--category-coding-agents-dark);
 }
 
 .ui-tone-agent-frameworks {
-  --tone-ground: var(--category-agent-frameworks);
+  --tone-ground: var(--yellow);
   --tone-dark: var(--category-agent-frameworks-dark);
 }
 
 .ui-tone-mcp-and-skills {
-  --tone-ground: var(--category-mcp-and-skills);
+  --tone-ground: var(--blue);
   --tone-dark: var(--category-mcp-and-skills-dark);
 }
 
@@ -26,7 +26,7 @@
 }
 
 .ui-tone-dev-tools {
-  --tone-ground: var(--category-dev-tools);
+  --tone-ground: var(--coral);
   --tone-dark: var(--category-dev-tools-dark);
 }
 
@@ -51,6 +51,6 @@
 }
 
 .ui-tone-other {
-  --tone-ground: var(--category-other);
-  --tone-dark: var(--category-other-dark);
+  --tone-ground: var(--track);
+  --tone-dark: var(--ink-soft);
 }

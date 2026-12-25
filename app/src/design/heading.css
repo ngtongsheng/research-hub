@@ -1,14 +1,5 @@
 .ui-heading {
-  margin: 0;
-  font-weight: var(--weight-title);
-  letter-spacing: var(--tracking-title);
-}
-
-.ui-heading-page {
-  font-size: var(--text-page);
-}
-
-.ui-heading-title {
   font-size: var(--text-display);
-  line-height: 34px;
+  letter-spacing: var(--tracking-title);
+  overflow-wrap: anywhere;
 }

@@ -1,6 +1,7 @@
 // Every design part in every state, one section at a time: `gallery.html?section=Button`.
 // Vite only; it is not part of the build and reaches no backend.
 
+import { Stack } from "@ngtongsheng/design-system";
 import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { PARTS } from "./parts.ts";
@@ -37,23 +38,23 @@ function Gallery() {
   }
   return (
     <>
-      <nav className="gallery-nav">
+      <Stack as="nav" direction="row" gap={8} wrap className="gallery-nav">
         {names.map((name) => (
           <a key={name} data-section={name} href={`?section=${name}`} aria-current={name === current && "page"}>
             {name}
           </a>
         ))}
-      </nav>
-      <main className="gallery-main">
+      </Stack>
+      <Stack as="main" direction="row" gap={16} align="start" className="gallery-main">
         {THEMES.map((theme) => (
-          <section key={theme} className="gallery-theme" style={{ colorScheme: theme }}>
+          <Stack as="section" gap={16} key={theme} className="gallery-theme" style={{ colorScheme: theme }}>
             <h1>
               {current}, {theme}
             </h1>
             <Section />
-          </section>
+          </Stack>
         ))}
-      </main>
+      </Stack>
     </>
   );
 }

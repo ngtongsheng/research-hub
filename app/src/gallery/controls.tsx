@@ -1,8 +1,7 @@
-// What can be pressed or typed into, and the drawings.
+// What can be pressed.
 
-import { Card } from "../design/card.tsx";
+import { CategoryPanel } from "../design/category-panel.tsx";
 import { FilterChip } from "../design/filter-chip.tsx";
-import { ICON_NAMES, Icon } from "../design/icon.tsx";
 import { Tag } from "../design/tag.tsx";
 import { CATEGORY_IDS, type CategoryChoice, categoryOf } from "../projects/categories.ts";
 import { State, States } from "./state.tsx";
@@ -39,7 +38,7 @@ export function FilterChipStates() {
 
 export function TagStates() {
   return (
-    <Card tone="dev-tools">
+    <CategoryPanel tone="dev-tools" icon={categoryOf("dev-tools").icon} title="Dev tools" label="Panel with tags">
       <States>
         <State name="off">
           <Tag label="mcp" on={false} onFlip={nothing} />
@@ -51,34 +50,6 @@ export function TagStates() {
           <Tag label={LONG_TAG} on={false} onFlip={nothing} />
         </State>
       </States>
-    </Card>
-  );
-}
-
-export function IconStates() {
-  return (
-    <>
-      <States>
-        {ICON_NAMES.map((name) => (
-          <State key={name} name={name}>
-            <Icon name={name} size={30} />
-          </State>
-        ))}
-      </States>
-      <States>
-        <State name="size 18">
-          <Icon name="terminal" size={18} />
-        </State>
-        <State name="size 22">
-          <Icon name="terminal" size={22} />
-        </State>
-        <State name="size 18, stroke 2.4">
-          <Icon name="terminal" size={18} stroke={2.4} />
-        </State>
-        <State name="with a label, read out">
-          <Icon name="terminal" size={30} label="Terminal" />
-        </State>
-      </States>
-    </>
+    </CategoryPanel>
   );
 }

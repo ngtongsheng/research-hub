@@ -1,34 +1,39 @@
 // Boxes, and the text in them.
 
-import { Button, Card as LibraryCard } from "@ngtongsheng/design-system";
-import { Caption } from "../design/caption.tsx";
-import { Card } from "../design/card.tsx";
-import { CATEGORY_TONES } from "../design/category-tone.ts";
+import { Button, Card, Stack } from "@ngtongsheng/design-system";
+import { CategoryPanel } from "../design/category-panel.tsx";
 import { EmptyArea } from "../design/empty-area.tsx";
 import { Heading } from "../design/heading.tsx";
 import { Message } from "../design/message.tsx";
 import { Paragraph } from "../design/paragraph.tsx";
 import { FIRECRAWL, LONG_NAME } from "../preview/sample-projects.ts";
+import { CATEGORY_IDS, categoryOf } from "../projects/categories.ts";
 import { State, States } from "./state.tsx";
 
 const LONG_PATH =
   "C:/Users/you/a/folder/with/a/very/long/path/that/keeps/going/through/many/more/folders/than/one/line/can/hold.mjs";
 
-export function CardStates() {
+export function CategoryPanelStates() {
   return (
     <States>
-      {(["surface", ...CATEGORY_TONES] as const).map((tone) => (
-        <State key={tone} name={tone} width={300}>
-          <Card tone={tone} label={`Card, ${tone}`}>
-            <Caption tone="strong">First line</Caption>
-            <Caption tone="soft">Second line</Caption>
-          </Card>
-        </State>
-      ))}
-      <State name="long word" width={300}>
-        <Card tone="other" label="Card, long word">
+      {CATEGORY_IDS.map((category) => {
+        const { label, tone, icon } = categoryOf(category);
+        return (
+          <State key={category} name={category} width={396}>
+            <CategoryPanel tone={tone} icon={icon} title={label} label={`Panel, ${label}`}>
+              <Stack gap={8}>
+                <Heading>{FIRECRAWL.name}</Heading>
+                <Paragraph>firecrawl · ★ 223k · AGPL-3.0</Paragraph>
+              </Stack>
+            </CategoryPanel>
+          </State>
+        );
+      })}
+      <State name="long name and long word" width={396}>
+        <CategoryPanel tone="other" icon="more" title="Other" label="Panel, long name">
+          <Heading>{LONG_NAME.name}</Heading>
           <Paragraph>{LONG_PATH}</Paragraph>
-        </Card>
+        </CategoryPanel>
       </State>
     </States>
   );
@@ -47,9 +52,9 @@ export function EmptyAreaStates() {
         <EmptyArea title="No project notes to show in" hint={LONG_PATH} />
       </State>
       <State name="with an action, in a card" width={396}>
-        <LibraryCard>
+        <Card>
           <EmptyArea title="No project matches" action={<Button label="Clear filters" />} />
-        </LibraryCard>
+        </Card>
       </State>
     </States>
   );
@@ -58,14 +63,11 @@ export function EmptyAreaStates() {
 export function HeadingStates() {
   return (
     <States>
-      <State name="page">
-        <Heading level="page">Research hub</Heading>
+      <State name="short">
+        <Heading>{FIRECRAWL.name}</Heading>
       </State>
-      <State name="title">
-        <Heading level="title">{FIRECRAWL.name}</Heading>
-      </State>
-      <State name="title, long" width={354}>
-        <Heading level="title">{LONG_NAME.name}</Heading>
+      <State name="long" width={354}>
+        <Heading>{LONG_NAME.name}</Heading>
       </State>
     </States>
   );
@@ -82,19 +84,6 @@ export function ParagraphStates() {
       </State>
       <State name="long word" width={354}>
         <Paragraph>{LONG_PATH}</Paragraph>
-      </State>
-    </States>
-  );
-}
-
-export function CaptionStates() {
-  return (
-    <States>
-      <State name="strong">
-        <Caption tone="strong">Agent frameworks</Caption>
-      </State>
-      <State name="soft">
-        <Caption tone="soft">firecrawl · ★ 223k · AGPL-3.0</Caption>
       </State>
     </States>
   );

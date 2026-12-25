@@ -1,13 +1,15 @@
 .ui-tag {
-  min-height: 32px;
-  padding: 0 var(--pad-chip);
+  max-width: 100%;
+  min-height: var(--size-control-small);
+  padding: 0 12px;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--wash-tag);
-  font-size: var(--text-body);
+  background: var(--surface);
+  line-height: 17px;
+  overflow-wrap: anywhere;
 }
 
 .ui-tag[aria-pressed="true"] {
   background: var(--ink);
-  color: var(--ink-inverse);
+  color: var(--on-ink);
 }

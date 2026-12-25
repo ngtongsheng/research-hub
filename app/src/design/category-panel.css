@@ -1,0 +1,18 @@
+.ui-category-panel {
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--tone-ground);
+  color: var(--on-hue);
+  overflow-wrap: anywhere;
+}
+
+.ui-category-panel-icon {
+  display: flex;
+  flex: none;
+  color: var(--tone-dark);
+}
+
+.ui-category-panel-icon svg {
+  width: 22px;
+  height: 22px;
+}

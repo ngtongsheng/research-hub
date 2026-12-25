@@ -1,31 +1,42 @@
+/* A label too long for its row wraps, and the chip grows with it. */
 .ui-filter-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-  min-height: 36px;
-  padding: 0 var(--pad-chip);
-  border: var(--border-control) solid transparent;
+  max-width: 100%;
+  min-height: var(--size-control-small);
+  padding: 0 12px;
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--page);
-  font-size: var(--text-body);
   font-weight: var(--weight-label);
+  line-height: 17px;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .ui-filter-chip-toned {
-  gap: 6px;
-  border-color: var(--tone-dark);
   background: var(--tone-ground);
+  color: var(--on-hue);
+}
+
+.ui-filter-chip-icon {
+  display: flex;
+  flex: none;
+  color: var(--tone-dark);
+}
+
+.ui-filter-chip-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 .ui-filter-chip-toned .ui-filter-chip-count {
-  font-weight: var(--weight-text);
+  font-weight: var(--weight-body);
 }
 
 .ui-filter-chip[aria-pressed="true"] {
   background: var(--ink);
-  color: var(--ink-inverse);
+  color: var(--on-ink);
 }
 
-.ui-filter-chip-toned[aria-pressed="true"] {
-  border-color: var(--ink);
+.ui-filter-chip[aria-pressed="true"] .ui-filter-chip-icon {
+  color: inherit;
 }

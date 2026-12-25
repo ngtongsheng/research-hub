@@ -1,14 +1,11 @@
-import { Button } from "@ngtongsheng/design-system";
-import { Caption } from "../design/caption.tsx";
-import { Card } from "../design/card.tsx";
+import { Button, Stack } from "@ngtongsheng/design-system";
+import { CategoryPanel } from "../design/category-panel.tsx";
 import { Heading } from "../design/heading.tsx";
-import { Icon } from "../design/icon.tsx";
 import { Paragraph } from "../design/paragraph.tsx";
 import { Tag } from "../design/tag.tsx";
 import { categoryOf } from "../projects/categories.ts";
 import { formatStars } from "../projects/format-stars.ts";
 import type { Project } from "../projects/project.ts";
-import "./detail-panel.css";
 
 interface DetailPanelProps {
   project: Project;
@@ -24,27 +21,23 @@ export function DetailPanel({ project, activeTag, onTagClick, onOpen, onOpenNote
   const facts = [owner, stars === null ? null : `★ ${formatStars(stars)}`, license].filter(Boolean);
   const { label, tone, icon } = categoryOf(category);
   return (
-    <Card tone={tone} label="Selected project">
-      <div className="detail-panel-category">
-        <Icon name={icon} size={22} />
-        <Caption tone="strong">{label}</Caption>
-      </div>
-      <div className="detail-panel-name">
-        <Heading level="title">{name}</Heading>
-        <Caption tone="soft">{facts.join(" · ")}</Caption>
-      </div>
+    <CategoryPanel tone={tone} icon={icon} title={label} label="Selected project">
+      <Stack gap={8}>
+        <Heading>{name}</Heading>
+        <Paragraph>{facts.join(" · ")}</Paragraph>
+      </Stack>
       {about && <Paragraph>{about}</Paragraph>}
       {tags.length > 0 && (
-        <div className="detail-panel-tags">
+        <Stack direction="row" gap={8} align="start" wrap>
           {tags.map((tag) => (
             <Tag key={tag} label={tag} on={tag === activeTag} onFlip={() => onTagClick(tag)} />
           ))}
-        </div>
+        </Stack>
       )}
-      <div className="detail-panel-actions">
+      <Stack gap={8}>
         <Button label={new URL(url).hostname === "github.com" ? "Open on GitHub" : "Open page"} wide onClick={onOpen} />
         <Button label="Open note" tone="white" wide onClick={onOpenNote} />
-      </div>
-    </Card>
+      </Stack>
+    </CategoryPanel>
   );
 }
