@@ -1,5 +1,5 @@
 # Written by Copier. Do not edit by hand; change an answer with `copier update -d name=value`.
-_commit: 6b01774
+_commit: v1.0.0
 _src_path: gh:ngtongsheng/project-template
 audience: personal
 ci_os: windows-latest
