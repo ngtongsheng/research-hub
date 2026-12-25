@@ -1,10 +1,18 @@
-import { AppShell, Button, Card, Grid, Stack, TextField, type WindowActions } from "@ngtongsheng/design-system";
+import {
+  AppShell,
+  Button,
+  Card,
+  Grid,
+  Message,
+  Stack,
+  TextField,
+  type WindowActions,
+} from "@ngtongsheng/design-system";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DetailPanel } from "../components/detail-panel.tsx";
 import { FilterBox } from "../components/filter-box.tsx";
 import { EmptyArea } from "../design/empty-area.tsx";
-import { Message } from "../design/message.tsx";
 import { Paragraph } from "../design/paragraph.tsx";
 import { ProjectCard } from "../design/project-card.tsx";
 import { categoryOf } from "../projects/categories.ts";
@@ -66,6 +74,10 @@ function useSync(run: () => Promise<SyncResult>, onEnd: () => void) {
   return { sync, start, dismiss };
 }
 
+const CloseButton = ({ onClick }: { onClick: () => void }) => (
+  <Button label="Close" tone="white" size="small" onClick={onClick} />
+);
+
 interface GithubProjectsProps {
   load?: () => Promise<LoadedProjects>;
   /** Resolves to what to show. */
@@ -104,15 +116,26 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
     <AppShell name="Research hub" windowActions={windowActions} tools={tools}>
       <Stack gap={16} className="github-projects">
         <Stack gap={8} className="github-projects-status" role="status">
-          {sync.status === "done" && (
-            <Message tone={sync.hasFailures ? "failed" : "done"} title="Synced" lines={sync.lines} onClose={dismiss} />
+          {sync.status === "done" && !sync.hasFailures && (
+            <Message tone="done" title={sync.title} lines={sync.lines} announce={false}>
+              <CloseButton onClick={dismiss} />
+            </Message>
           )}
         </Stack>
+        {sync.status === "done" && sync.hasFailures && (
+          <Message tone="failed" title={sync.title} lines={sync.lines}>
+            <CloseButton onClick={dismiss} />
+          </Message>
+        )}
         {sync.status === "failed" && (
-          <Message tone="failed" title="Sync failed" lines={[sync.reason]} onClose={dismiss} />
+          <Message tone="failed" title="Sync failed" lines={[sync.reason]}>
+            <CloseButton onClick={dismiss} />
+          </Message>
         )}
         {openFailure && (
-          <Message tone="failed" title="Could not open" lines={[openFailure]} onClose={() => setOpenFailure(null)} />
+          <Message tone="failed" title="Could not open" lines={[openFailure]}>
+            <CloseButton onClick={() => setOpenFailure(null)} />
+          </Message>
         )}
         {vault.status === "failed" && <Message tone="failed" title="Could not read" lines={[vault.reason]} />}
         {vault.status === "found" && vault.errors.length > 0 && (
@@ -123,7 +146,18 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
           />
         )}
         {vault.status === "loading" && <EmptyArea title="Loading notes…" />}
-        {vault.status === "missing" && <EmptyArea title="No vault folder at" hint={vault.dir} />}
+        {vault.status === "missing" && (
+          <EmptyArea
+            title="No vault folder"
+            hint={vault.dir}
+            action={
+              <>
+                <Button label="Try again" onClick={reload} />
+                <Paragraph>Set VAULT_ROOT to use another folder.</Paragraph>
+              </>
+            }
+          />
+        )}
         {vault.status === "found" && vault.projects.length === 0 && (
           <EmptyArea
             title="No project notes to show in"

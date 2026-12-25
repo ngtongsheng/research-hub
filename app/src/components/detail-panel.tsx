@@ -1,6 +1,7 @@
 import { Button, Stack } from "@ngtongsheng/design-system";
 import { CategoryPanel } from "../design/category-panel.tsx";
 import { Heading } from "../design/heading.tsx";
+import { star } from "../design/icon.tsx";
 import { Paragraph } from "../design/paragraph.tsx";
 import { Tag } from "../design/tag.tsx";
 import { categoryOf } from "../projects/categories.ts";
@@ -18,13 +19,22 @@ interface DetailPanelProps {
 
 export function DetailPanel({ project, activeTag, onTagClick, onOpen, onOpenNote }: DetailPanelProps) {
   const { url, category, name, owner, stars, license, about, tags } = project;
-  const facts = [owner, stars === null ? null : `★ ${formatStars(stars)}`, license].filter(Boolean);
+  const starCount = stars === null ? null : formatStars(stars);
+  const facts = [
+    owner,
+    starCount && (
+      <span key="stars" role="img" aria-label={`${starCount} stars`}>
+        {star} {starCount}
+      </span>
+    ),
+    license,
+  ].filter(Boolean);
   const { label, tone, icon } = categoryOf(category);
   return (
     <CategoryPanel tone={tone} icon={icon} title={label} label="Selected project">
       <Stack gap={8}>
         <Heading>{name}</Heading>
-        <Paragraph>{facts.join(" · ")}</Paragraph>
+        <Paragraph>{facts.flatMap((fact, place) => (place === 0 ? [fact] : [" · ", fact]))}</Paragraph>
       </Stack>
       {about && <Paragraph>{about}</Paragraph>}
       {tags.length > 0 && (

@@ -4,6 +4,7 @@ export const BOARDS = [
   "page",
   "page-small",
   "page-nothing-to-show",
+  "page-no-vault",
   "page-syncing",
   "page-synced",
   "page-sync-failed",

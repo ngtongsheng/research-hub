@@ -28,6 +28,8 @@ const unreadable = loaded({
   errors: [{ fileName: "broken-note.md", reason: "no frontmatter" }],
 });
 
+const noVault = loaded({ status: "missing", dir: DIR });
+
 const WITH_WAITING_POSTS = JSON.stringify({
   version: 1,
   model: "unavailable",
@@ -61,8 +63,9 @@ export const PAGE_DRAWN: Record<BoardName, string> = {
   page: "main aside",
   "page-small": "main aside",
   "page-nothing-to-show": 'main [role="alert"]',
+  "page-no-vault": "main button",
   "page-syncing": ':has(main aside) header button[aria-busy="true"]',
-  "page-synced": 'main:has(aside) [role="status"] p',
+  "page-synced": 'main:has(aside) [role="alert"] p',
   "page-sync-failed": 'main:has(aside) [role="alert"]',
 };
 
@@ -70,6 +73,7 @@ export const PAGE_BOARDS = {
   page: () => <GithubProjects load={filled} />,
   "page-small": () => <GithubProjects load={filled} />,
   "page-nothing-to-show": () => <GithubProjects load={unreadable} />,
+  "page-no-vault": () => <GithubProjects load={noVault} />,
   "page-syncing": pressed(() => new Promise(() => {})),
   "page-synced": pressed(async () => describeSync(WITH_WAITING_POSTS)),
   "page-sync-failed": pressed(() =>

@@ -4,7 +4,6 @@ import { Button, Card, Stack } from "@ngtongsheng/design-system";
 import { CategoryPanel } from "../design/category-panel.tsx";
 import { EmptyArea } from "../design/empty-area.tsx";
 import { Heading } from "../design/heading.tsx";
-import { Message } from "../design/message.tsx";
 import { Paragraph } from "../design/paragraph.tsx";
 import { FIRECRAWL, LONG_NAME } from "../preview/sample-projects.ts";
 import { CATEGORY_IDS, categoryOf } from "../projects/categories.ts";
@@ -23,7 +22,7 @@ export function CategoryPanelStates() {
             <CategoryPanel tone={tone} icon={icon} title={label} label={`Panel, ${label}`}>
               <Stack gap={8}>
                 <Heading>{FIRECRAWL.name}</Heading>
-                <Paragraph>firecrawl · ★ 223k · AGPL-3.0</Paragraph>
+                <Paragraph>firecrawl · AGPL-3.0</Paragraph>
               </Stack>
             </CategoryPanel>
           </State>
@@ -46,14 +45,14 @@ export function EmptyAreaStates() {
         <EmptyArea title="Loading notes…" />
       </State>
       <State name="with a hint" width={396}>
-        <EmptyArea title="No vault folder at" hint="C:/Users/you/vault/research/projects" />
+        <EmptyArea title="No vault folder" hint="C:/Users/you/vault/research/projects" />
       </State>
       <State name="long hint" width={396}>
         <EmptyArea title="No project notes to show in" hint={LONG_PATH} />
       </State>
       <State name="with an action, in a card" width={396}>
         <Card>
-          <EmptyArea title="No project matches" action={<Button label="Clear filters" />} />
+          <EmptyArea title="No project matches" action={<Button label="Clear filters" tone="white" />} />
         </Card>
       </State>
     </States>
@@ -84,30 +83,6 @@ export function ParagraphStates() {
       </State>
       <State name="long word" width={354}>
         <Paragraph>{LONG_PATH}</Paragraph>
-      </State>
-    </States>
-  );
-}
-
-const MANY_LINES = Array.from({ length: 12 }, (_, index) => `note-${index + 1}.md (no frontmatter)`);
-
-export function MessageStates() {
-  return (
-    <States>
-      <State name="done, can be closed" width={396}>
-        <Message tone="done" title="Synced" lines={["2 notes updated", "3 saved posts wait"]} onClose={() => {}} />
-      </State>
-      <State name="failed, can be closed" width={396}>
-        <Message tone="failed" title="Could not open" lines={["no app for this file"]} onClose={() => {}} />
-      </State>
-      <State name="failed, stays" width={396}>
-        <Message tone="failed" title="Could not read" lines={["broken-note.md (no frontmatter)"]} />
-      </State>
-      <State name="long path" width={396}>
-        <Message tone="failed" title="Sync failed" lines={[`script not found: ${LONG_PATH}`]} onClose={() => {}} />
-      </State>
-      <State name="many lines, they scroll" width={396}>
-        <Message tone="failed" title="Could not read" lines={MANY_LINES} />
       </State>
     </States>
   );

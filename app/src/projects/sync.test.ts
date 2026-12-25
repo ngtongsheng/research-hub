@@ -78,6 +78,12 @@ describe("describeSync", () => {
     expect(describeSync(waiting).hasFailures).toBe(false);
   });
 
+  test("titles a run with failures apart from one without", () => {
+    const failed = [{ file: "owner-gone.md", reason: "repo not found" }];
+    expect(describeSync(output({ stats: { failed } })).title).toBe("Not everything synced");
+    expect(describeSync(output({ model: "unavailable", posts: { waiting: 1 } })).title).toBe("Synced");
+  });
+
   test.each([
     ["nothing", ""],
     ["text that is not JSON", "Warning: something"],

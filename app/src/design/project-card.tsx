@@ -1,8 +1,8 @@
 // A project in the grid: category, stars, name, summary and tags.
 
-import { Badge, type IconSlot, Stack } from "@ngtongsheng/design-system";
+import { Badge, type IconSlot, PartIcon, Stack } from "@ngtongsheng/design-system";
 import type { CategoryTone } from "./category-tone.ts";
-import { drawn, star } from "./icon.tsx";
+import { star } from "./icon.tsx";
 import "./base.css";
 import "./category-tone.css";
 import "./project-card.css";
@@ -27,7 +27,7 @@ export function ProjectCard({ name, summary, tone, icon, iconLabel, stars, tags,
       <Stack as="span" gap={8} className="ui-project-card-content">
         <Stack as="span" direction="row" gap={8} align="center" className="ui-project-card-top">
           <span role="img" aria-label={iconLabel} className="ui-project-card-icon">
-            {drawn(icon)}
+            <PartIcon icon={icon} />
           </span>
           {stars !== undefined && (
             <Stack as="span" direction="row" gap={8} align="center" className="ui-project-card-stars">

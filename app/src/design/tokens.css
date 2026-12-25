@@ -21,7 +21,4 @@
 
   --width-search: 420px;
   --width-sidebar: 396px;
-  --height-message: 150px;
-  /* About 70 characters of body text. */
-  --width-message-line: 60ch;
 }

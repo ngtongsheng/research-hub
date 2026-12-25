@@ -57,6 +57,7 @@ function readResult(output: string) {
 const counted = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
 export interface SyncResult {
+  title: string;
   lines: string[];
   /** Some note or post failed, though the run itself ended. */
   hasFailures: boolean;
@@ -81,7 +82,12 @@ export function describeSync(output: string): SyncResult {
     lines.push(`Local model is not running: ${counted(posts.waiting, "saved post")} ${waits}`);
   }
   if (failures.length > 0) lines.push(`${counted(failures.length, "item")} failed: ${failures.join("; ")}`);
-  return { lines: lines.length > 0 ? lines : ["Everything is up to date"], hasFailures: failures.length > 0 };
+  const hasFailures = failures.length > 0;
+  return {
+    title: hasFailures ? "Not everything synced" : "Synced",
+    lines: lines.length > 0 ? lines : ["Everything is up to date"],
+    hasFailures,
+  };
 }
 
 export async function syncAll(): Promise<SyncResult> {

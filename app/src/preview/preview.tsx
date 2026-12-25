@@ -19,10 +19,10 @@ const shown: readonly BoardName[] = wanted === null ? BOARDS : [wanted];
 function Boards() {
   // `pnpm screenshots` waits for this mark.
   useEffect(() => {
-    const drawn = () => shown.every((name) => document.querySelector(`[data-board="${name}"] ${PAGE_DRAWN[name]}`));
+    const allDrawn = () => shown.every((name) => document.querySelector(`[data-board="${name}"] ${PAGE_DRAWN[name]}`));
     const observer = new MutationObserver(markWhenDrawn);
     function markWhenDrawn() {
-      if (!drawn()) return;
+      if (!allDrawn()) return;
       observer.disconnect();
       // Lays the page out, so that the fonts it uses start to load.
       document.body.getBoundingClientRect();

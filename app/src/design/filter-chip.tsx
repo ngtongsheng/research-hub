@@ -1,8 +1,7 @@
 // Filters a list by a category (with tone and icon) or by a tag (without).
 
-import { type IconSlot, Stack } from "@ngtongsheng/design-system";
+import { type IconSlot, PartIcon, Stack } from "@ngtongsheng/design-system";
 import type { CategoryTone } from "./category-tone.ts";
-import { drawn } from "./icon.tsx";
 import "./base.css";
 import "./category-tone.css";
 import "./filter-chip.css";
@@ -25,7 +24,11 @@ export function FilterChip({ label, count, tone, icon, on, onPick }: FilterChipP
       onClick={onPick}
     >
       <Stack as="span" direction="row" gap={8} align="center">
-        {icon && <span className="ui-filter-chip-icon">{drawn(icon)}</span>}
+        {icon && (
+          <span className="ui-filter-chip-icon">
+            <PartIcon icon={icon} />
+          </span>
+        )}
         <span>{label}</span> <span className="ui-filter-chip-count">{count}</span>
       </Stack>
     </button>

@@ -4,6 +4,7 @@
     "page": {},
     "page-small": { "width": 1080, "height": 700 },
     "page-nothing-to-show": {},
+    "page-no-vault": {},
     "page-syncing": {},
     "page-synced": {},
     "page-sync-failed": {}

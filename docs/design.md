@@ -33,7 +33,7 @@ Other own values, in `app/src/design/tokens.css`:
 | Role | Tokens |
 |---|---|
 | Tight letters of large names | `--tracking-title` |
-| Sizes of the page | `--width-search`, `--width-sidebar`, `--width-message-line`, `--height-message` |
+| Sizes of the page | `--width-search`, `--width-sidebar` |
 
 ## Parts
 
@@ -45,7 +45,6 @@ Other own values, in `app/src/design/tokens.css`:
 | Details on a category's ground | `CategoryPanel` | `tone`, `icon`, `title`, `label` |
 | Name of the shown project | `Heading` | its text |
 | Sentences, blank lines kept | `Paragraph` | one text |
-| Result or failure, longer than a line | `Message` | `tone`: done, failed; `title`, `lines`, `onClose` |
 | Nothing to show | `EmptyArea` | `title`, `hint`, `action` |
 
 Icons only this app has are in `icon.tsx`, drawn with the library's `Drawing`.
