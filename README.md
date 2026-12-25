@@ -20,13 +20,13 @@ pnpm -C app tauri dev
 Builds are unsigned. Build on the system you install on.
 
 ```sh
-pnpm -C app install
-pnpm -C app tauri build
+bash scripts/install.sh
 ```
 
-- Windows: run `app/src-tauri/target/release/bundle/nsis/Research hub_<version>_x64-setup.exe` (add `/S` for a
-  silent install). It installs for the current user, without an admin prompt.
-- Mac: copy `app/src-tauri/target/release/bundle/macos/Research hub.app` to `/Applications`.
+It builds the app and installs it: on Windows for the current user, without an admin prompt; on a Mac into
+`/Applications`. Close the app first. Run it again to update.
+
+`bash scripts/smoke.sh` builds the app and opens it once on invented notes.
 
 The "macOS build" workflow (run by hand or by a release tag) checks that the Mac build still works.
 

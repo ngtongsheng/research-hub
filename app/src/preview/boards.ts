@@ -1,20 +1,19 @@
-// Gallery boards by PNG name, with the window height of each screenshot. Pure data: the screenshot script imports it
-// with Node.
+// Board names: `preview.html?board=<name>` shows one. The screens among them are sized in `screens.json`.
 
-export const BOARDS = {
-  "category-icons": 200,
-  "search-box": 200,
-  "filter-chips": 520,
-  "page-switcher": 160,
-  "pill-button": 160,
-  "project-cards": 880,
-  "project-card-edge-cases": 320,
-  "detail-panel": 560,
-  page: 1016,
-  "page-nothing-to-show": 240,
-  "page-syncing": 320,
-  "page-synced": 320,
-  "page-sync-failed": 320,
-} as const;
+export const BOARDS = [
+  "category-icons",
+  "search-box",
+  "filter-chips",
+  "page-switcher",
+  "pill-button",
+  "project-cards",
+  "project-card-edge-cases",
+  "detail-panel",
+  "page",
+  "page-nothing-to-show",
+  "page-syncing",
+  "page-synced",
+  "page-sync-failed",
+] as const;
 
-export type BoardName = keyof typeof BOARDS;
+export type BoardName = (typeof BOARDS)[number];

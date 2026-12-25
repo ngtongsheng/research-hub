@@ -10,7 +10,9 @@
     "check": "biome check .",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run --passWithNoTests",
-    "screenshot": "node scripts/screenshot-boards.mjs",
+    "check:design": "node scripts/check-design.mjs",
+    "gallery": "vite --open /gallery.html",
+    "screenshots": "node scripts/screenshots.mjs",
     "tauri": "tauri"
   },
   "dependencies": {

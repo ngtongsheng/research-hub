@@ -8,13 +8,11 @@ Run them in this order. Stop at the first one that fails.
    `Cargo.lock`.
 2. Commit and push the version.
 3. Checks: `bash scripts/check.sh` and `bash scripts/audit.sh`.
-4. Smoke test: `pnpm -C app tauri build`, then start `app/src-tauri/target/release/research-hub-app` (`.exe` on
-   Windows) and see that the project cards show.
+4. Smoke test: `bash scripts/smoke.sh`.
 5. Manual list below, when the change touches one of its checks.
 6. Tag: merge `dev` into `main`, push, then `git tag -a v1.2.3 -m "v1.2.3" origin/main` and `git push origin v1.2.3`.
-7. Install: nothing is published. On each computer, build and install the tagged version as in
-   [Build and install](../README.md#build-and-install), and reload the extension as in
-   [Browser extension](../README.md#browser-extension).
+7. Install: nothing is published. On each computer, check out the tag, run `bash scripts/install.sh`, and reload the
+   extension as in [Browser extension](../README.md#browser-extension).
 
 A pushed tag is never moved or reused; a fix gets the next patch version.
 

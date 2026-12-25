@@ -54,6 +54,15 @@ const pressed = (runSync: () => Promise<string[]>) => () => (
   </div>
 );
 
+/** What a page board shows once its notes are read and, where it presses "Sync all", the run got that far. */
+export const PAGE_DRAWN: Partial<Record<BoardName, string>> = {
+  page: ".app aside",
+  "page-nothing-to-show": '.app [role="alert"]',
+  "page-syncing": ".app:has(aside) search button:disabled",
+  "page-synced": '.app:has(aside) [role="status"] p',
+  "page-sync-failed": '.app:has(aside) [role="alert"]',
+};
+
 export const PAGE_BOARDS = {
   page: () => <App load={filled} />,
   "page-nothing-to-show": () => <App load={unreadable} />,
