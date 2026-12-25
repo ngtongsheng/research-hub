@@ -3,7 +3,7 @@
 import type { ComponentType } from "react";
 import { GithubProjects } from "../pages/github-projects.tsx";
 import type { LoadedProjects } from "../projects/load-projects.ts";
-import { describeSync } from "../projects/sync.ts";
+import { describeSync, type SyncResult } from "../projects/sync.ts";
 import type { BoardName } from "./boards.ts";
 import { PROJECTS } from "./sample-projects.ts";
 
@@ -50,7 +50,7 @@ const pressSync = (board: HTMLDivElement | null) =>
     .find((button) => button.textContent === "Sync all")
     ?.click();
 
-const pressed = (runSync: () => Promise<string[]>) => () => (
+const pressed = (runSync: () => Promise<SyncResult>) => () => (
   <div ref={pressSync}>
     <GithubProjects load={filled} runSync={runSync} />
   </div>

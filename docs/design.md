@@ -33,7 +33,7 @@ Other own values, in `app/src/design/tokens.css`:
 | Role | Tokens |
 |---|---|
 | Tight letters of large names | `--tracking-title` |
-| Sizes of the page | `--width-search`, `--width-sidebar`, `--height-message` |
+| Sizes of the page | `--width-search`, `--width-sidebar`, `--width-message-line`, `--height-message` |
 
 ## Parts
 

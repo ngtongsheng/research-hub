@@ -35,7 +35,12 @@ export function DetailPanel({ project, activeTag, onTagClick, onOpen, onOpenNote
         </Stack>
       )}
       <Stack gap={8}>
-        <Button label={new URL(url).hostname === "github.com" ? "Open on GitHub" : "Open page"} wide onClick={onOpen} />
+        <Button
+          label={new URL(url).hostname === "github.com" ? "Open on GitHub" : "Open page"}
+          tone="white"
+          wide
+          onClick={onOpen}
+        />
         <Button label="Open note" tone="white" wide onClick={onOpenNote} />
       </Stack>
     </CategoryPanel>

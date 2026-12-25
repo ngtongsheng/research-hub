@@ -5,6 +5,7 @@ import { DetailPanel } from "../components/detail-panel.tsx";
 import { FilterBox } from "../components/filter-box.tsx";
 import { EmptyArea } from "../design/empty-area.tsx";
 import { Message } from "../design/message.tsx";
+import { Paragraph } from "../design/paragraph.tsx";
 import { ProjectCard } from "../design/project-card.tsx";
 import { categoryOf } from "../projects/categories.ts";
 import { type Filters, filterProjects, NO_FILTERS, selectProject } from "../projects/filter.ts";
@@ -12,7 +13,7 @@ import { formatStars } from "../projects/format-stars.ts";
 import { type LoadedProjects, loadProjects } from "../projects/load-projects.ts";
 import { openNote, openPage } from "../projects/open.ts";
 import type { Project } from "../projects/project.ts";
-import { syncAll } from "../projects/sync.ts";
+import { type SyncResult, syncAll } from "../projects/sync.ts";
 import "./github-projects.css";
 
 const windowActions: WindowActions = {
@@ -46,16 +47,16 @@ function useVault(load: () => Promise<LoadedProjects>) {
   return { vault, reload };
 }
 
-type Sync = { status: "idle" | "running" } | { status: "done"; lines: string[] } | { status: "failed"; reason: string };
+type Sync = { status: "idle" | "running" } | ({ status: "done" } & SyncResult) | { status: "failed"; reason: string };
 
 /** One run of "Sync all" and its outcome, kept until it is closed or the next one. */
-function useSync(run: () => Promise<string[]>, onEnd: () => void) {
+function useSync(run: () => Promise<SyncResult>, onEnd: () => void) {
   const [sync, setSync] = useState<Sync>({ status: "idle" });
   const start = () => {
     setSync({ status: "running" });
     run()
       .then(
-        (lines) => setSync({ status: "done", lines }),
+        (result) => setSync({ status: "done", ...result }),
         (error: unknown) =>
           setSync({ status: "failed", reason: error instanceof Error ? error.message : String(error) }),
       )
@@ -67,8 +68,8 @@ function useSync(run: () => Promise<string[]>, onEnd: () => void) {
 
 interface GithubProjectsProps {
   load?: () => Promise<LoadedProjects>;
-  /** Resolves to the lines to show. */
-  runSync?: () => Promise<string[]>;
+  /** Resolves to what to show. */
+  runSync?: () => Promise<SyncResult>;
 }
 
 export function GithubProjects({ load = loadProjects, runSync = syncAll }: GithubProjectsProps) {
@@ -90,7 +91,7 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
           size="small"
           icon="search"
           label="Search"
-          placeholder="name, tag or overview"
+          placeholder="Search projects"
           value={filters.query}
           onChange={(event) => setFilters({ ...filters, query: event.target.value })}
         />
@@ -103,7 +104,9 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
     <AppShell name="Research hub" windowActions={windowActions} tools={tools}>
       <Stack gap={16} className="github-projects">
         <Stack gap={8} className="github-projects-status" role="status">
-          {sync.status === "done" && <Message tone="done" title="Synced" lines={sync.lines} onClose={dismiss} />}
+          {sync.status === "done" && (
+            <Message tone={sync.hasFailures ? "failed" : "done"} title="Synced" lines={sync.lines} onClose={dismiss} />
+          )}
         </Stack>
         {sync.status === "failed" && (
           <Message tone="failed" title="Sync failed" lines={[sync.reason]} onClose={dismiss} />
@@ -122,7 +125,11 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
         {vault.status === "loading" && <EmptyArea title="Loading notes…" />}
         {vault.status === "missing" && <EmptyArea title="No vault folder at" hint={vault.dir} />}
         {vault.status === "found" && vault.projects.length === 0 && (
-          <EmptyArea title="No project notes to show in" hint={vault.dir} />
+          <EmptyArea
+            title="No project notes to show in"
+            hint={vault.dir}
+            action={<Paragraph>Notes are written by the /research skill and by Sync all.</Paragraph>}
+          />
         )}
         {vault.status === "found" && vault.projects.length > 0 && (
           <Shelf
@@ -193,7 +200,7 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
               <Card>
                 <EmptyArea
                   title="No project matches"
-                  action={<Button label="Clear filters" onClick={() => onFiltersChange(NO_FILTERS)} />}
+                  action={<Button label="Clear filters" tone="white" onClick={() => onFiltersChange(NO_FILTERS)} />}
                 />
               </Card>
             )}

@@ -56,8 +56,14 @@ function readResult(output: string) {
 
 const counted = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
-/** The lines to show after a run. Throws when the output is not a result, so nothing of it is shown. */
-export function describeSync(output: string): string[] {
+export interface SyncResult {
+  lines: string[];
+  /** Some note or post failed, though the run itself ended. */
+  hasFailures: boolean;
+}
+
+/** What to show after a run. Throws when the output is not a result, so nothing of it is shown. */
+export function describeSync(output: string): SyncResult {
   const { added, posts, stats } = readResult(output);
   const changes = [
     added.length > 0 && `${counted(added.length, "note")} added`,
@@ -75,9 +81,9 @@ export function describeSync(output: string): string[] {
     lines.push(`Local model is not running: ${counted(posts.waiting, "saved post")} ${waits}`);
   }
   if (failures.length > 0) lines.push(`${counted(failures.length, "item")} failed: ${failures.join("; ")}`);
-  return lines.length > 0 ? lines : ["Everything is up to date"];
+  return { lines: lines.length > 0 ? lines : ["Everything is up to date"], hasFailures: failures.length > 0 };
 }
 
-export async function syncAll(): Promise<string[]> {
+export async function syncAll(): Promise<SyncResult> {
   return describeSync(await invoke<string>("sync_all"));
 }

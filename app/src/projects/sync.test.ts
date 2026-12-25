@@ -23,13 +23,13 @@ const left = (folder: string) => ({ folder, reason: "no GitHub link" });
 
 describe("describeSync", () => {
   test("says so when nothing changed", () => {
-    expect(describeSync(output())).toEqual(["Everything is up to date"]);
-    expect(describeSync(output({ posts: { done: 1 } }))).toEqual(["Everything is up to date"]);
+    expect(describeSync(output()).lines).toEqual(["Everything is up to date"]);
+    expect(describeSync(output({ posts: { done: 1 } })).lines).toEqual(["Everything is up to date"]);
   });
 
   test("counts one of each in the singular", () => {
     const run = output({ added: ["a.md"], posts: { left: [left("threads-a")] }, stats: { updated: 1 } });
-    expect(describeSync(run)).toEqual(["1 note added, 1 note updated, 1 post left for /research"]);
+    expect(describeSync(run).lines).toEqual(["1 note added, 1 note updated, 1 post left for /research"]);
   });
 
   test("counts several in the plural", () => {
@@ -38,36 +38,44 @@ describe("describeSync", () => {
       posts: { left: [left("threads-a"), left("threads-b")] },
       stats: { updated: 3 },
     });
-    expect(describeSync(run)).toEqual(["2 notes added, 3 notes updated, 2 posts left for /research"]);
+    expect(describeSync(run).lines).toEqual(["2 notes added, 3 notes updated, 2 posts left for /research"]);
   });
 
   test("leaves out the parts with zero", () => {
-    expect(describeSync(output({ stats: { updated: 2 } }))).toEqual(["2 notes updated"]);
+    expect(describeSync(output({ stats: { updated: 2 } })).lines).toEqual(["2 notes updated"]);
   });
 
   test("says how many posts wait for the model", () => {
-    expect(describeSync(output({ model: "unavailable", posts: { waiting: 1 } }))).toEqual([
+    expect(describeSync(output({ model: "unavailable", posts: { waiting: 1 } })).lines).toEqual([
       "Local model is not running: 1 saved post waits",
     ]);
-    expect(describeSync(output({ model: "unavailable", posts: { waiting: 4 }, stats: { updated: 1 } }))).toEqual([
+    expect(describeSync(output({ model: "unavailable", posts: { waiting: 4 }, stats: { updated: 1 } })).lines).toEqual([
       "1 note updated",
       "Local model is not running: 4 saved posts wait",
     ]);
   });
 
   test("says nothing about a missing model when no post waits", () => {
-    expect(describeSync(output({ model: "unavailable" }))).toEqual(["Everything is up to date"]);
+    expect(describeSync(output({ model: "unavailable" })).lines).toEqual(["Everything is up to date"]);
   });
 
   test("names failed notes and posts with their reasons", () => {
     const note = { file: "owner-gone.md", reason: "repo not found" };
     const post = { folder: "reddit-def", reason: "GitHub did not answer" };
-    expect(describeSync(output({ stats: { failed: [note] } }))).toEqual([
+    expect(describeSync(output({ stats: { failed: [note] } })).lines).toEqual([
       "1 item failed: owner-gone.md (repo not found)",
     ]);
-    expect(describeSync(output({ posts: { failed: [post] }, stats: { failed: [note] } }))).toEqual([
+    expect(describeSync(output({ posts: { failed: [post] }, stats: { failed: [note] } })).lines).toEqual([
       "2 items failed: owner-gone.md (repo not found); reddit-def (GitHub did not answer)",
     ]);
+  });
+
+  test("marks a result with a failed note or post, and no other", () => {
+    const failed = [{ file: "owner-gone.md", folder: "reddit-def", reason: "repo not found" }];
+    expect(describeSync(output({ stats: { failed } })).hasFailures).toBe(true);
+    expect(describeSync(output({ posts: { failed } })).hasFailures).toBe(true);
+    const waiting = output({ model: "unavailable", posts: { waiting: 2, left: [left("threads-a")] } });
+    expect(describeSync(waiting).hasFailures).toBe(false);
   });
 
   test.each([

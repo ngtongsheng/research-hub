@@ -13,9 +13,7 @@ export const microphone = (
 );
 export const video = <Drawing path="M4 5h16v14H4zM10 9l5 3-5 3z" />;
 export const appWindow = <Drawing path="M4 5h16v14H4zM4 9h16" />;
-export const star = (
-  <Drawing path="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7-5.9-3.4-5.9 3.4 1.3-6.7L2.5 9.5l6.6-.8z" filled />
-);
+export const star = <Drawing path="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7-5.9-3.4-5.9 3.4 1.3-6.7L2.5 9.5l6.6-.8z" />;
 
 /** The library's icon by name, or one of the drawings above. */
 export const drawn = (icon: IconSlot) => (typeof icon === "string" ? <Icon name={icon} /> : icon);

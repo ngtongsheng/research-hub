@@ -9,7 +9,7 @@ interface EmptyAreaProps {
   title: string;
   /** A quieter line under the title. */
   hint?: string;
-  /** The button that leads out of it. */
+  /** The way on: a button, or a sentence that says it. */
   action?: ReactNode;
 }
 
