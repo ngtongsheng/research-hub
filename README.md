@@ -15,8 +15,6 @@ pnpm -C app install
 pnpm -C app tauri dev
 ```
 
-Checks: `bash scripts/check.sh`. Layout and commands: `AGENTS.md`.
-
 ## Build and install
 
 Builds are unsigned. Build on the system you install on.
@@ -30,7 +28,7 @@ pnpm -C app tauri build
   silent install). It installs for the current user, without an admin prompt.
 - Mac: copy `app/src-tauri/target/release/bundle/macos/Research hub.app` to `/Applications`.
 
-The "macOS build" workflow (run by hand) checks that the Mac build still works.
+The "macOS build" workflow (run by hand or by a release tag) checks that the Mac build still works.
 
 ## Sync all
 
@@ -78,3 +76,14 @@ notes are written by the `/research` skill and by the sync script that "Sync all
 note itself.
 
 "Open note" needs Obsidian to know the vault: choose "Open folder as vault" on the vault folder once.
+
+## Development
+
+`bash scripts/check.sh` runs all checks. Its browser tests need an installed Chrome; `CHROME` overrides the path.
+
+Layout and commands: [AGENTS.md](AGENTS.md). How the parts meet: [docs/architecture.md](docs/architecture.md). Release
+steps: [docs/release.md](docs/release.md).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
