@@ -8,6 +8,7 @@ This block comes from `project-template`. Change it there; edits here are overwr
 - Checks: `bash scripts/check.sh` before every commit. CI runs the same script.
 - Dependencies: `bash scripts/audit.sh` looks for known security problems. It needs the network; run it before a release.
 - Scripts start as `bash scripts/<name>.sh`; the executable bit is not reliable on Windows.
+- Command line: a repo with `docs/cli-rules.md` follows it for output, exit codes, errors and folders.
 - Branches: work lands on the GitHub default branch. Where that is `dev`, `main` moves only at a release.
 - Release: steps and the manual list are in `docs/release.md`.
 - Structure: read `docs/architecture.md` before a change that touches more than one part; update it in the same change.
