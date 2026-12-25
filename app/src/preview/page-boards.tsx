@@ -1,7 +1,7 @@
 // The whole page over sample notes: filled, with one unreadable note, and in the states of "Sync all".
 
 import type { ComponentType } from "react";
-import { App } from "../app.tsx";
+import { GithubProjects } from "../pages/github-projects.tsx";
 import type { LoadedProjects } from "../projects/load-projects.ts";
 import { describeSync } from "../projects/sync.ts";
 import type { BoardName } from "./boards.ts";
@@ -52,22 +52,24 @@ const pressSync = (board: HTMLDivElement | null) =>
 
 const pressed = (runSync: () => Promise<string[]>) => () => (
   <div ref={pressSync}>
-    <App load={filled} runSync={runSync} />
+    <GithubProjects load={filled} runSync={runSync} />
   </div>
 );
 
 /** What a board shows once its notes are read and, where it presses "Sync all", the run got that far. */
 export const PAGE_DRAWN: Record<BoardName, string> = {
-  page: ".app aside",
-  "page-nothing-to-show": '.app [role="alert"]',
-  "page-syncing": ".app:has(aside) search button:disabled",
-  "page-synced": '.app:has(aside) [role="status"] p',
-  "page-sync-failed": '.app:has(aside) [role="alert"]',
+  page: "main aside",
+  "page-small": "main aside",
+  "page-nothing-to-show": 'main [role="alert"]',
+  "page-syncing": ":has(main aside) header button:disabled",
+  "page-synced": 'main:has(aside) [role="status"] p',
+  "page-sync-failed": 'main:has(aside) [role="alert"]',
 };
 
 export const PAGE_BOARDS = {
-  page: () => <App load={filled} />,
-  "page-nothing-to-show": () => <App load={unreadable} />,
+  page: () => <GithubProjects load={filled} />,
+  "page-small": () => <GithubProjects load={filled} />,
+  "page-nothing-to-show": () => <GithubProjects load={unreadable} />,
   "page-syncing": pressed(() => new Promise(() => {})),
   "page-synced": pressed(async () => describeSync(WITH_WAITING_POSTS)),
   "page-sync-failed": pressed(() =>

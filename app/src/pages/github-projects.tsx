@@ -1,3 +1,5 @@
+import { AppShell, Grid, Stack, type WindowActions } from "@ngtongsheng/design-system";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DetailPanel } from "../components/detail-panel.tsx";
 import { FilterBox } from "../components/filter-box.tsx";
@@ -15,6 +17,12 @@ import { openNote, openPage } from "../projects/open.ts";
 import type { Project } from "../projects/project.ts";
 import { syncAll } from "../projects/sync.ts";
 import "./github-projects.css";
+
+const windowActions: WindowActions = {
+  minimise: () => getCurrentWindow().minimize(),
+  maximise: () => getCurrentWindow().toggleMaximize(),
+  close: () => getCurrentWindow().close(),
+};
 
 type Vault = { status: "loading" } | { status: "failed"; reason: string } | LoadedProjects;
 
@@ -77,55 +85,60 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
     opening.catch((error: unknown) => setOpenFailure(String(error)));
   };
 
-  return (
-    <main className="github-projects">
-      <search className="github-projects-toolbar">
-        <div className="github-projects-search">
-          <SearchField
-            label="Search"
-            value={filters.query}
-            onChange={(query) => setFilters({ ...filters, query })}
-            placeholder="name, tag or overview"
-          />
-        </div>
-        <div className="github-projects-sync">
-          <Button onClick={start} disabled={sync.status === "running"}>
-            {sync.status === "running" ? "Syncing…" : "Sync all"}
-          </Button>
-        </div>
-      </search>
-      <div role="status">
-        {sync.status === "done" &&
-          sync.lines.map((line) => (
-            <Notice key={line} tone="done">
-              {line}
-            </Notice>
-          ))}
-      </div>
-      {sync.status === "failed" && <Notice tone="error">Sync failed: {sync.reason}</Notice>}
-      {openFailure && <Notice tone="error">Could not open: {openFailure}</Notice>}
-      {vault.status === "loading" && <Notice>Loading notes…</Notice>}
-      {vault.status === "failed" && <Notice tone="error">{vault.reason}</Notice>}
-      {vault.status === "missing" && <Notice>No vault folder at {vault.dir}</Notice>}
-      {vault.status === "found" && vault.errors.length > 0 && (
-        <Notice tone="error">
-          Could not read {vault.errors.map(({ fileName, reason }) => `${fileName} (${reason})`).join(", ")}
-        </Notice>
-      )}
-      {vault.status === "found" && vault.projects.length === 0 && (
-        <Notice>No project notes to show in {vault.dir}</Notice>
-      )}
-      {vault.status === "found" && vault.projects.length > 0 && (
-        <Shelf
-          projects={vault.projects}
-          filters={filters}
-          onFiltersChange={setFilters}
-          selected={selected}
-          onSelect={setSelected}
-          onOpen={open}
+  const tools = (
+    <>
+      <search className="github-projects-search">
+        <SearchField
+          label="Search"
+          value={filters.query}
+          onChange={(query) => setFilters({ ...filters, query })}
+          placeholder="name, tag or overview"
         />
-      )}
-    </main>
+      </search>
+      <div className="github-projects-sync">
+        <Button onClick={start} disabled={sync.status === "running"}>
+          {sync.status === "running" ? "Syncing…" : "Sync all"}
+        </Button>
+      </div>
+    </>
+  );
+
+  return (
+    <AppShell name="Research hub" windowActions={windowActions} tools={tools}>
+      <Stack gap={16} className="github-projects">
+        <Stack gap={8} className="github-projects-status" role="status">
+          {sync.status === "done" &&
+            sync.lines.map((line) => (
+              <Notice key={line} tone="done">
+                {line}
+              </Notice>
+            ))}
+        </Stack>
+        {sync.status === "failed" && <Notice tone="error">Sync failed: {sync.reason}</Notice>}
+        {openFailure && <Notice tone="error">Could not open: {openFailure}</Notice>}
+        {vault.status === "loading" && <Notice>Loading notes…</Notice>}
+        {vault.status === "failed" && <Notice tone="error">{vault.reason}</Notice>}
+        {vault.status === "missing" && <Notice>No vault folder at {vault.dir}</Notice>}
+        {vault.status === "found" && vault.errors.length > 0 && (
+          <Notice tone="error">
+            Could not read {vault.errors.map(({ fileName, reason }) => `${fileName} (${reason})`).join(", ")}
+          </Notice>
+        )}
+        {vault.status === "found" && vault.projects.length === 0 && (
+          <Notice>No project notes to show in {vault.dir}</Notice>
+        )}
+        {vault.status === "found" && vault.projects.length > 0 && (
+          <Shelf
+            projects={vault.projects}
+            filters={filters}
+            onFiltersChange={setFilters}
+            selected={selected}
+            onSelect={setSelected}
+            onOpen={open}
+          />
+        )}
+      </Stack>
+    </AppShell>
   );
 }
 
@@ -138,7 +151,7 @@ interface ShelfProps {
   onOpen: (opening: Promise<void>) => void;
 }
 
-/** The card grid beside the sticky sidebar of filters and detail. */
+/** The card grid beside the sidebar of filters and detail; each scrolls by itself. */
 function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen }: ShelfProps) {
   const shown = filterProjects(projects, filters);
   const current = selectProject(shown, selected);
@@ -146,51 +159,50 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
 
   return (
     <div className="shelf">
-      <div className="shelf-cards">
-        {shown.map((project) => {
-          const { label, tone, icon } = categoryOf(project.category);
-          return (
-            <ProjectCard
-              key={project.path}
-              name={project.name}
-              summary={project.summary}
-              tone={tone}
-              icon={icon}
-              iconLabel={label}
-              stars={project.stars === null ? undefined : formatStars(project.stars)}
-              tags={project.tags}
-              selected={project === current}
-              onPick={() => onSelect(project.path)}
-            />
-          );
-        })}
-      </div>
-      <aside className="shelf-sidebar" ref={measureHeight}>
-        <FilterBox projects={projects} filters={filters} onFiltersChange={onFiltersChange} onTagClick={toggleTag} />
-        {current ? (
-          <DetailPanel
-            project={current}
-            activeTag={filters.tag}
-            onTagClick={toggleTag}
-            onOpen={() => onOpen(openPage(current.url))}
-            onOpenNote={() => onOpen(openNote(current.path))}
-          />
-        ) : (
-          <Card tone="surface">
-            <EmptyArea
-              title="No project matches"
-              action={<Button onClick={() => onFiltersChange(NO_FILTERS)}>Clear filters</Button>}
-            />
-          </Card>
-        )}
-      </aside>
+      <Stack direction="row" gap={8} className="shelf-row">
+        <div className="shelf-cards">
+          <Grid min={240} gap={8}>
+            {shown.map((project) => {
+              const { label, tone, icon } = categoryOf(project.category);
+              return (
+                <ProjectCard
+                  key={project.path}
+                  name={project.name}
+                  summary={project.summary}
+                  tone={tone}
+                  icon={icon}
+                  iconLabel={label}
+                  stars={project.stars === null ? undefined : formatStars(project.stars)}
+                  tags={project.tags}
+                  selected={project === current}
+                  onPick={() => onSelect(project.path)}
+                />
+              );
+            })}
+          </Grid>
+        </div>
+        <aside className="shelf-sidebar">
+          <Stack gap={8}>
+            <FilterBox projects={projects} filters={filters} onFiltersChange={onFiltersChange} onTagClick={toggleTag} />
+            {current ? (
+              <DetailPanel
+                project={current}
+                activeTag={filters.tag}
+                onTagClick={toggleTag}
+                onOpen={() => onOpen(openPage(current.url))}
+                onOpenNote={() => onOpen(openNote(current.path))}
+              />
+            ) : (
+              <Card tone="surface">
+                <EmptyArea
+                  title="No project matches"
+                  action={<Button onClick={() => onFiltersChange(NO_FILTERS)}>Clear filters</Button>}
+                />
+              </Card>
+            )}
+          </Stack>
+        </aside>
+      </Stack>
     </div>
   );
-}
-
-// The stylesheet needs the sidebar's height to keep the bottom of a tall one in view.
-function measureHeight(sidebar: HTMLElement) {
-  const observer = new ResizeObserver(() => sidebar.style.setProperty("--sidebar-height", `${sidebar.offsetHeight}px`));
-  observer.observe(sidebar);
-  return () => observer.disconnect();
 }

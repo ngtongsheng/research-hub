@@ -1,41 +1,50 @@
-.github-projects-toolbar {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-header);
-  margin-bottom: var(--gap-wide);
+/* As high as the shell's body, so that the cards and the sidebar scroll and the body does not. */
+.github-projects {
+  height: 100%;
+}
+
+/* Empty, it takes no gap. It stays in the page, so that a screen reader hears what arrives in it. */
+.github-projects-status:empty {
+  position: absolute;
 }
 
 .github-projects-search {
   width: var(--width-search);
+  min-width: 0;
 }
 
-/* "Sync all": the right end of the toolbar, one width for both of its labels. */
+/* "Sync all": one width for both of its labels. */
 .github-projects-sync {
   display: grid;
   width: var(--width-sync);
-  margin-left: auto;
 }
 
 .shelf {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--width-sidebar);
-  align-items: start;
-  gap: var(--gap-wide);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Each column scrolls and cuts off what leaves it, so it keeps room for a focus ring; the row reaches out by as much. */
+.shelf-row {
+  position: absolute;
+  inset: calc(-1 * var(--focus-room));
+}
+
+.shelf-cards,
+.shelf-sidebar {
+  padding: var(--focus-room);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--track-off) transparent;
 }
 
 .shelf-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: minmax(var(--size-card-row), auto);
-  align-content: start;
-  gap: var(--gap-wide);
+  flex: 1;
+  min-width: 0;
 }
 
-/* A sidebar taller than the window gets a negative top, so it scrolls until its bottom shows, then stays. */
 .shelf-sidebar {
-  position: sticky;
-  top: min(var(--pad-window), 100vh - var(--sidebar-height, 0px) - var(--pad-window));
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-wide);
+  flex: none;
+  width: calc(var(--width-sidebar) + 2 * var(--focus-room));
 }

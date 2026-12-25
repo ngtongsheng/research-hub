@@ -4,7 +4,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--wash-tag);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
 }
 
 .ui-tag[aria-pressed="true"] {

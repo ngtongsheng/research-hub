@@ -7,7 +7,7 @@
   border: var(--border-control) solid transparent;
   border-radius: var(--radius-pill);
   background: var(--page);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   font-weight: var(--weight-label);
 }
 

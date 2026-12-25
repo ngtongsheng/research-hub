@@ -1,27 +1,22 @@
-/* Every colour, font, shared size and border, named by role. Values are only here. */
+/* What the library lacks, and the app's old names until the last part that uses them is gone. Values are only here. */
 
 :root {
-  --page: #f1f3f1;
-  --surface: #ffffff;
-  --ink: #16211e;
-  --ink-inverse: #ffffff;
-  --danger: #b3341a;
-  --focus-ring: var(--danger);
+  --ink-inverse: var(--on-ink);
   --divider: rgb(22 33 30 / 22%);
   /* Behind a tag: on a category's colour, and on ink. */
-  --wash-tag: rgb(255 255 255 / 65%);
+  --wash-tag: var(--surface);
   --wash-tag-inverse: rgb(255 255 255 / 18%);
 
   /* A category's ground, and its dark shade for frames and icons. */
-  --category-coding-agents: #93d3bd;
+  --category-coding-agents: var(--green);
   --category-coding-agents-dark: #0f6b52;
-  --category-agent-frameworks: #ffcb52;
+  --category-agent-frameworks: var(--yellow);
   --category-agent-frameworks-dark: #8a5a00;
-  --category-mcp-and-skills: #a9c6f5;
+  --category-mcp-and-skills: var(--blue);
   --category-mcp-and-skills-dark: #2b50a8;
   --category-cli-and-terminal: #c9e29a;
   --category-cli-and-terminal-dark: #4d6b12;
-  --category-dev-tools: #f3b0a2;
+  --category-dev-tools: var(--coral);
   --category-dev-tools-dark: #a8321a;
   --category-local-inference: #d7c4f0;
   --category-local-inference-dark: #5b3a9e;
@@ -31,42 +26,29 @@
   --category-image-and-video-dark: #9c2a66;
   --category-apps: #9fdbe8;
   --category-apps-dark: #0e6678;
-  --category-other: #dfe5e1;
-  --category-other-dark: #4a5854;
+  --category-other: var(--track);
+  --category-other-dark: var(--ink-soft);
 
-  --font-app: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --text-tag: 12px;
-  --text-small: 13px;
-  --text-label: 14px;
-  --text-input: 15px;
-  --text-body: 16px;
-  --text-empty: 18px;
-  --text-name: 20px;
-  --text-page: 24px;
-  --text-title: 32px;
-  --weight-text: 400;
-  --weight-label: 700;
-  --weight-title: 800;
+  --text-tag: var(--text-small);
+  --text-label: var(--text-body);
+  --text-input: var(--text-body);
+  --text-empty: var(--text-large);
+  --text-name: var(--text-large);
+  --text-page: var(--text-title);
+  --weight-text: var(--weight-body);
   --tracking-title: -0.02em;
 
   --border-frame: 5px;
-  --border-control: 2px;
-  --radius-card: 18px;
-  --radius-panel: 20px;
-  --radius-pill: 999px;
+  --radius-panel: var(--radius-card);
 
-  --gap-hair: 4px;
-  --gap-chips: 6px;
-  --gap-tight: 8px;
-  --gap-group: 10px;
-  --gap-wide: 12px;
-  --gap-header: 14px;
-  --pad-chip: 12px;
-  --pad-window: 16px;
+  --gap-hair: var(--space-8);
+  --gap-chips: var(--space-8);
+  --gap-tight: var(--space-8);
+  --gap-group: var(--space-8);
+  --gap-wide: var(--space-8);
+  --pad-chip: var(--space-8);
+  --pad-window: var(--space-16);
 
-  --size-control: 44px;
-  --size-header: 60px;
-  --size-card-row: 200px;
   --width-search: 420px;
   --width-sidebar: 396px;
   --width-sync: 120px;

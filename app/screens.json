@@ -1,10 +1,11 @@
 {
-  "window": { "width": 1440, "height": 900, "scale": 1 },
+  "window": { "width": 1440, "height": 860, "scale": 1 },
   "screens": {
-    "page": { "height": 1016, "scrolls": true },
-    "page-nothing-to-show": { "height": 240 },
-    "page-syncing": { "height": 320, "scrolls": true },
-    "page-synced": { "height": 320, "scrolls": true },
-    "page-sync-failed": { "height": 320, "scrolls": true }
+    "page": {},
+    "page-small": { "width": 1080, "height": 700 },
+    "page-nothing-to-show": {},
+    "page-syncing": {},
+    "page-synced": {},
+    "page-sync-failed": {}
   }
 }

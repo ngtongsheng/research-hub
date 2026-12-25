@@ -15,11 +15,13 @@
         "label": "main",
         "title": "Research hub",
         "width": 1440,
-        "height": 900,
+        "height": 860,
         "minWidth": 1080,
-        "minHeight": 675,
+        "minHeight": 700,
         "resizable": true,
         "center": true,
+        "decorations": false,
+        "shadow": true,
         "backgroundColor": "#f1f3f1"
       }
     ],

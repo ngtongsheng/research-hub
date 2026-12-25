@@ -1,6 +1,5 @@
-/* The space below is its own, so that a page without a message has none. */
 .ui-notice {
-  margin: 0 0 var(--gap-wide);
+  margin: 0;
   font-size: var(--text-label);
   font-weight: var(--weight-label);
   overflow-wrap: anywhere;
