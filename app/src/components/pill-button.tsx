@@ -1,8 +1,13 @@
 import type { ComponentProps } from "react";
+import { Button } from "../design/button.tsx";
 import "./pill-button.css";
 
-type PillButtonProps = Omit<ComponentProps<"button">, "className" | "type"> & { variant?: "outlined" };
+type PillButtonProps = Omit<ComponentProps<typeof Button>, "tone"> & { variant?: "outlined" };
 
 export function PillButton({ variant, ...props }: PillButtonProps) {
-  return <button {...props} type="button" className="pill-button" data-variant={variant} />;
+  return (
+    <div className="pill-button">
+      <Button {...props} tone={variant === "outlined" ? "outline" : "black"} />
+    </div>
+  );
 }

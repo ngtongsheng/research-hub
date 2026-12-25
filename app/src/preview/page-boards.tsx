@@ -46,7 +46,7 @@ const WITH_WAITING_POSTS = JSON.stringify({
 
 // A screenshot cannot click, so these boards press "Sync all" themselves.
 const pressSync = (board: HTMLDivElement | null) =>
-  board?.querySelector<HTMLButtonElement>(".github-projects-toolbar > .pill-button")?.click();
+  board?.querySelector<HTMLButtonElement>(".github-projects-toolbar > .pill-button > button")?.click();
 
 const pressed = (runSync: () => Promise<string[]>) => () => (
   <div ref={pressSync}>

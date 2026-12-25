@@ -1,0 +1,31 @@
+.ui-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 36px;
+  padding: 0 var(--pad-chip);
+  border: var(--border-control) solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--page);
+  font-size: var(--text-small);
+  font-weight: var(--weight-label);
+}
+
+.ui-filter-chip-toned {
+  gap: 6px;
+  border-color: var(--tone-dark);
+  background: var(--tone-ground);
+}
+
+.ui-filter-chip-toned .ui-filter-chip-count {
+  font-weight: var(--weight-text);
+}
+
+.ui-filter-chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ink-inverse);
+}
+
+.ui-filter-chip-toned[aria-pressed="true"] {
+  border-color: var(--ink);
+}

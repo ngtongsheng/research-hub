@@ -1,0 +1,85 @@
+.ui-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+  box-sizing: border-box;
+  padding: 14px;
+  border: var(--border-frame) solid var(--tone-dark);
+  border-radius: var(--radius-card);
+  background: var(--tone-ground);
+  text-align: left;
+}
+
+.ui-project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap-tight);
+}
+
+.ui-project-card-icon {
+  color: var(--tone-dark);
+}
+
+.ui-project-card-stars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  font-size: var(--text-body);
+  line-height: 1;
+  font-weight: var(--weight-label);
+  white-space: nowrap;
+}
+
+.ui-project-card-name {
+  font-size: var(--text-name);
+  line-height: 23px;
+  font-weight: var(--weight-title);
+  letter-spacing: var(--tracking-title);
+  overflow-wrap: anywhere;
+}
+
+/* Always three lines tall, so tags line up across a row. */
+.ui-project-card-summary {
+  display: -webkit-box;
+  height: 57px;
+  overflow: hidden;
+  font-size: var(--text-label);
+  line-height: 19px;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* One row; tags that do not fit are cut. */
+.ui-project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-hair);
+  max-height: 24px;
+  margin-top: auto;
+  overflow: hidden;
+}
+
+.ui-project-card-tag {
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--wash-tag);
+  font-size: var(--text-tag);
+  line-height: 24px;
+}
+
+.ui-project-card[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ink-inverse);
+}
+
+.ui-project-card[aria-pressed="true"] .ui-project-card-icon {
+  color: inherit;
+}
+
+.ui-project-card[aria-pressed="true"] .ui-project-card-tag {
+  background: var(--wash-tag-inverse);
+}

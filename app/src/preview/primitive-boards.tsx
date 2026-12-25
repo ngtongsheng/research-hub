@@ -6,7 +6,7 @@ import { FilterChip } from "../components/filter-chip.tsx";
 import { PageSwitcher } from "../components/page-switcher.tsx";
 import { PillButton } from "../components/pill-button.tsx";
 import { SearchBox } from "../components/search-box.tsx";
-import { CATEGORIES, type CategoryChoice, categoryOf } from "../design/categories.ts";
+import { CATEGORIES, type CategoryChoice, categoryOf } from "../projects/categories.ts";
 import type { BoardName } from "./boards.ts";
 
 const CHOICES: readonly CategoryChoice[] = ["all", ...(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[])];
@@ -24,7 +24,7 @@ function CategoryIcons() {
       {[false, true].map((selected) => (
         <div key={String(selected)} className="row">
           {CHOICES.map((choice) => (
-            <span key={choice} className="icon-tile" data-category={choice} data-selected={selected}>
+            <span key={choice} className={`icon-tile ui-tone-${categoryOf(choice).tone}`} data-selected={selected}>
               <CategoryIcon category={choice} size={30} label={categoryOf(choice).label} />
             </span>
           ))}

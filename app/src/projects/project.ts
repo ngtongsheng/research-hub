@@ -1,6 +1,6 @@
 // A project note's properties, narrowed from untrusted input. Contract: the vault's research/note-format.md.
 
-import { type CategoryId, isCategoryId } from "../design/categories.ts";
+import { type CategoryId, isCategoryId } from "./categories.ts";
 
 export type Project = ReturnType<typeof toProject>;
 

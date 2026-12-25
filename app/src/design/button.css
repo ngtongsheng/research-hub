@@ -1,0 +1,22 @@
+.ui-button {
+  min-height: var(--size-control);
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-label);
+}
+
+.ui-button:disabled {
+  cursor: default;
+}
+
+.ui-button-black {
+  border: 0;
+  background: var(--ink);
+  color: var(--ink-inverse);
+}
+
+.ui-button-outline {
+  border: var(--border-control) solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}

@@ -1,0 +1,6 @@
+.ui-paragraph {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 25px;
+  white-space: pre-line;
+}

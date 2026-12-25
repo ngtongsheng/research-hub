@@ -1,8 +1,13 @@
-import { categoryOf } from "../design/categories.ts";
+import { Button } from "../design/button.tsx";
+import { Caption } from "../design/caption.tsx";
+import { Card } from "../design/card.tsx";
+import { Heading } from "../design/heading.tsx";
+import { Icon } from "../design/icon.tsx";
+import { Paragraph } from "../design/paragraph.tsx";
+import { Tag } from "../design/tag.tsx";
+import { categoryOf } from "../projects/categories.ts";
 import { formatStars } from "../projects/format-stars.ts";
 import type { Project } from "../projects/project.ts";
-import { CategoryIcon } from "./category-icon.tsx";
-import { PillButton } from "./pill-button.tsx";
 import "./detail-panel.css";
 
 interface DetailPanelProps {
@@ -17,34 +22,31 @@ interface DetailPanelProps {
 export function DetailPanel({ project, activeTag, onTagClick, onOpen, onOpenNote }: DetailPanelProps) {
   const { url, category, name, owner, stars, license, about, tags } = project;
   const facts = [owner, stars === null ? null : `★ ${formatStars(stars)}`, license].filter(Boolean);
+  const { label, tone, icon } = categoryOf(category);
   return (
-    <section aria-label="Selected project" className="detail-panel" data-category={category}>
+    <Card tone={tone} label="Selected project">
       <div className="detail-panel-category">
-        <CategoryIcon category={category} size={22} />
-        {categoryOf(category).label}
+        <Icon name={icon} size={22} />
+        <Caption tone="strong">{label}</Caption>
       </div>
-      <div>
-        <h2>{name}</h2>
-        <div className="detail-panel-facts">{facts.join(" · ")}</div>
+      <div className="detail-panel-name">
+        <Heading level="title">{name}</Heading>
+        <Caption tone="soft">{facts.join(" · ")}</Caption>
       </div>
-      {about && <p>{about}</p>}
+      {about && <Paragraph>{about}</Paragraph>}
       {tags.length > 0 && (
         <div className="detail-panel-tags">
           {tags.map((tag) => (
-            <button key={tag} type="button" aria-pressed={tag === activeTag} onClick={() => onTagClick(tag)}>
-              {tag}
-            </button>
+            <Tag key={tag} label={tag} on={tag === activeTag} onFlip={() => onTagClick(tag)} />
           ))}
         </div>
       )}
       <div className="detail-panel-actions">
-        <PillButton onClick={onOpen}>
-          {new URL(url).hostname === "github.com" ? "Open on GitHub" : "Open page"}
-        </PillButton>
-        <PillButton variant="outlined" onClick={onOpenNote}>
+        <Button onClick={onOpen}>{new URL(url).hostname === "github.com" ? "Open on GitHub" : "Open page"}</Button>
+        <Button tone="outline" onClick={onOpenNote}>
           Open note
-        </PillButton>
+        </Button>
       </div>
-    </section>
+    </Card>
   );
 }

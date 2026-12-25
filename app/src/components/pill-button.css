@@ -1,15 +1,4 @@
+/* The page gives this box a width; the button fills it. */
 .pill-button {
-  min-height: 44px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--ink);
-  color: var(--surface);
-  font-weight: 700;
-}
-
-.pill-button[data-variant="outlined"] {
-  border: var(--border-control) solid var(--ink);
-  background: transparent;
-  color: var(--ink);
+  display: grid;
 }

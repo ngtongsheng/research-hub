@@ -1,6 +1,6 @@
 // Made-up notes for the gallery, mostly the design's own sample values.
 
-import type { CategoryId } from "../design/categories.ts";
+import type { CategoryId } from "../projects/categories.ts";
 import type { Project } from "../projects/project.ts";
 
 type Sample = Pick<Project, "owner" | "name" | "category" | "stars" | "license" | "tags" | "summary"> &

@@ -7,7 +7,7 @@ import { BOARDS, type BoardName } from "./boards.ts";
 import { PAGE_BOARDS, PAGE_DRAWN } from "./page-boards.tsx";
 import { PRIMITIVE_BOARDS } from "./primitive-boards.tsx";
 import { PROJECT_BOARDS } from "./project-boards.tsx";
-import "../design/tokens.css";
+import "../design/base.css";
 import "./preview.css";
 
 const VIEWS: Record<BoardName, ComponentType> = { ...PRIMITIVE_BOARDS, ...PROJECT_BOARDS, ...PAGE_BOARDS };

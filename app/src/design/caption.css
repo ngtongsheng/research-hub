@@ -1,0 +1,11 @@
+.ui-caption {
+  font-size: var(--text-label);
+}
+
+.ui-caption-strong {
+  font-weight: var(--weight-label);
+}
+
+.ui-caption-soft {
+  font-weight: var(--weight-text);
+}

@@ -4,7 +4,7 @@ import { FilterChip } from "../components/filter-chip.tsx";
 import { PillButton } from "../components/pill-button.tsx";
 import { ProjectCard } from "../components/project-card.tsx";
 import { SearchBox } from "../components/search-box.tsx";
-import { categoryOf } from "../design/categories.ts";
+import { categoryOf } from "../projects/categories.ts";
 import {
   categoryCounts,
   type Filters,

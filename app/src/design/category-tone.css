@@ -1,0 +1,56 @@
+/* What a part with a category tone paints with: its ground, and the dark shade for frame and icon. */
+
+.ui-tone-all {
+  --tone-ground: var(--surface);
+  --tone-dark: var(--ink);
+}
+
+.ui-tone-coding-agents {
+  --tone-ground: var(--category-coding-agents);
+  --tone-dark: var(--category-coding-agents-dark);
+}
+
+.ui-tone-agent-frameworks {
+  --tone-ground: var(--category-agent-frameworks);
+  --tone-dark: var(--category-agent-frameworks-dark);
+}
+
+.ui-tone-mcp-and-skills {
+  --tone-ground: var(--category-mcp-and-skills);
+  --tone-dark: var(--category-mcp-and-skills-dark);
+}
+
+.ui-tone-cli-and-terminal {
+  --tone-ground: var(--category-cli-and-terminal);
+  --tone-dark: var(--category-cli-and-terminal-dark);
+}
+
+.ui-tone-dev-tools {
+  --tone-ground: var(--category-dev-tools);
+  --tone-dark: var(--category-dev-tools-dark);
+}
+
+.ui-tone-local-inference {
+  --tone-ground: var(--category-local-inference);
+  --tone-dark: var(--category-local-inference-dark);
+}
+
+.ui-tone-speech-and-audio {
+  --tone-ground: var(--category-speech-and-audio);
+  --tone-dark: var(--category-speech-and-audio-dark);
+}
+
+.ui-tone-image-and-video {
+  --tone-ground: var(--category-image-and-video);
+  --tone-dark: var(--category-image-and-video-dark);
+}
+
+.ui-tone-apps {
+  --tone-ground: var(--category-apps);
+  --tone-dark: var(--category-apps-dark);
+}
+
+.ui-tone-other {
+  --tone-ground: var(--category-other);
+  --tone-dark: var(--category-other-dark);
+}

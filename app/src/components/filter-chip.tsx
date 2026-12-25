@@ -1,6 +1,5 @@
-import type { CategoryChoice } from "../design/categories.ts";
-import { CategoryIcon } from "./category-icon.tsx";
-import "./filter-chip.css";
+import { FilterChip as Chip } from "../design/filter-chip.tsx";
+import { type CategoryChoice, categoryOf } from "../projects/categories.ts";
 
 interface FilterChipProps {
   /** Gives the chip the category's icon and colours; a tag chip has none. */
@@ -12,10 +11,6 @@ interface FilterChipProps {
 }
 
 export function FilterChip({ category, label, count, pressed, onClick }: FilterChipProps) {
-  return (
-    <button type="button" className="filter-chip" data-category={category} aria-pressed={pressed} onClick={onClick}>
-      {category && <CategoryIcon category={category} />}
-      <span>{label}</span> <span className="filter-chip-count">{count}</span>
-    </button>
-  );
+  const look = category && categoryOf(category);
+  return <Chip label={label} count={count} tone={look?.tone} icon={look?.icon} on={pressed} onPick={onClick} />;
 }

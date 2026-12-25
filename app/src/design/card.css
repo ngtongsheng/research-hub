@@ -1,0 +1,20 @@
+.ui-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: var(--border-frame) solid var(--ink);
+  border-radius: var(--radius-panel);
+}
+
+.ui-card-surface {
+  gap: var(--gap-group);
+  padding: 12px;
+  background: var(--surface);
+}
+
+.ui-card-toned {
+  gap: var(--gap-wide);
+  padding: 16px;
+  background: var(--tone-ground);
+  overflow-wrap: anywhere;
+}

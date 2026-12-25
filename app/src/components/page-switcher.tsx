@@ -1,4 +1,4 @@
-import "./page-switcher.css";
+import { Tabs } from "../design/tabs.tsx";
 
 interface PageSwitcherProps<Id extends string> {
   pages: readonly { id: Id; label: string }[];
@@ -7,18 +7,5 @@ interface PageSwitcherProps<Id extends string> {
 }
 
 export function PageSwitcher<Id extends string>({ pages, current, onSelect }: PageSwitcherProps<Id>) {
-  return (
-    <nav className="page-switcher" aria-label="Pages">
-      {pages.map((page) => (
-        <button
-          key={page.id}
-          type="button"
-          aria-current={page.id === current ? "page" : undefined}
-          onClick={() => onSelect(page.id)}
-        >
-          {page.label}
-        </button>
-      ))}
-    </nav>
-  );
+  return <Tabs label="Pages" options={pages} value={current} onPick={onSelect} />;
 }

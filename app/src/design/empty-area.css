@@ -1,0 +1,13 @@
+.ui-empty-area {
+  display: grid;
+  place-content: center;
+  gap: var(--gap-wide);
+  padding: 6px;
+  text-align: center;
+}
+
+.ui-empty-area-title {
+  margin: 0;
+  font-size: var(--text-empty);
+  font-weight: var(--weight-label);
+}

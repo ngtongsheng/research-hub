@@ -1,103 +1,73 @@
-/* The approved look (design D): every colour, border and radius, plus the page base. */
-@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+/* Every colour, font, shared size and border, named by role. Values are only here. */
 
 :root {
-  color-scheme: light;
-
   --page: #f1f3f1;
-  --ink: #16211e;
   --surface: #ffffff;
+  --ink: #16211e;
+  --ink-inverse: #ffffff;
   --danger: #b3341a;
-  --tag-fill: rgb(255 255 255 / 65%);
-  --tag-fill-inverse: rgb(255 255 255 / 18%);
+  --focus-ring: var(--danger);
   --divider: rgb(22 33 30 / 22%);
+  /* Behind a tag: on a category's colour, and on ink. */
+  --wash-tag: rgb(255 255 255 / 65%);
+  --wash-tag-inverse: rgb(255 255 255 / 18%);
+
+  /* A category's ground, and its dark shade for frames and icons. */
+  --category-coding-agents: #93d3bd;
+  --category-coding-agents-dark: #0f6b52;
+  --category-agent-frameworks: #ffcb52;
+  --category-agent-frameworks-dark: #8a5a00;
+  --category-mcp-and-skills: #a9c6f5;
+  --category-mcp-and-skills-dark: #2b50a8;
+  --category-cli-and-terminal: #c9e29a;
+  --category-cli-and-terminal-dark: #4d6b12;
+  --category-dev-tools: #f3b0a2;
+  --category-dev-tools-dark: #a8321a;
+  --category-local-inference: #d7c4f0;
+  --category-local-inference-dark: #5b3a9e;
+  --category-speech-and-audio: #ffb98a;
+  --category-speech-and-audio-dark: #9a4a0c;
+  --category-image-and-video: #f5bcd9;
+  --category-image-and-video-dark: #9c2a66;
+  --category-apps: #9fdbe8;
+  --category-apps-dark: #0e6678;
+  --category-other: #dfe5e1;
+  --category-other-dark: #4a5854;
+
+  --font-app: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --text-tag: 12px;
+  --text-small: 13px;
+  --text-label: 14px;
+  --text-input: 15px;
+  --text-body: 16px;
+  --text-empty: 18px;
+  --text-name: 20px;
+  --text-page: 24px;
+  --text-title: 32px;
+  --weight-text: 400;
+  --weight-label: 700;
+  --weight-title: 800;
+  --tracking-title: -0.02em;
 
   --border-frame: 5px;
   --border-control: 2px;
-
   --radius-card: 18px;
   --radius-panel: 20px;
   --radius-pill: 999px;
 
-  --font: "Bricolage Grotesque Variable", system-ui, sans-serif;
-}
+  --gap-hair: 4px;
+  --gap-chips: 6px;
+  --gap-tight: 8px;
+  --gap-group: 10px;
+  --gap-wide: 12px;
+  --gap-header: 14px;
+  --pad-chip: 12px;
+  --pad-window: 16px;
 
-/* A category's fill and its dark shade, for anything that carries data-category. */
-[data-category="all"] {
-  --category: var(--surface);
-  --category-dark: var(--ink);
-}
-
-[data-category="coding-agents"] {
-  --category: #93d3bd;
-  --category-dark: #0f6b52;
-}
-
-[data-category="agent-frameworks"] {
-  --category: #ffcb52;
-  --category-dark: #8a5a00;
-}
-
-[data-category="mcp-and-skills"] {
-  --category: #a9c6f5;
-  --category-dark: #2b50a8;
-}
-
-[data-category="cli-and-terminal"] {
-  --category: #c9e29a;
-  --category-dark: #4d6b12;
-}
-
-[data-category="dev-tools"] {
-  --category: #f3b0a2;
-  --category-dark: #a8321a;
-}
-
-[data-category="local-inference"] {
-  --category: #d7c4f0;
-  --category-dark: #5b3a9e;
-}
-
-[data-category="speech-and-audio"] {
-  --category: #ffb98a;
-  --category-dark: #9a4a0c;
-}
-
-[data-category="image-and-video"] {
-  --category: #f5bcd9;
-  --category-dark: #9c2a66;
-}
-
-[data-category="apps"] {
-  --category: #9fdbe8;
-  --category-dark: #0e6678;
-}
-
-[data-category="other"] {
-  --category: #dfe5e1;
-  --category-dark: #4a5854;
-}
-
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--ink);
-  font-family: var(--font);
-}
-
-button,
-input {
-  font: inherit;
-}
-
-button {
-  color: var(--ink);
-  cursor: pointer;
-}
-
-button:focus-visible,
-input:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--danger);
-  outline-offset: 2px;
+  --size-control: 44px;
+  --size-header: 60px;
+  --size-card-row: 200px;
+  --width-search: 420px;
+  --width-sidebar: 396px;
+  --width-sync: 120px;
 }

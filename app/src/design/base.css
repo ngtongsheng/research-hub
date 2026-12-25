@@ -1,0 +1,32 @@
+/* What every screen starts from. Each part imports it. */
+
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "./tokens.css";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-app);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

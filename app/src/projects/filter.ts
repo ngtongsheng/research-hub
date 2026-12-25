@@ -1,6 +1,6 @@
 // The page's filter rules, as in the approved design's script.
 
-import { CATEGORIES, CATEGORY_IDS, type CategoryChoice } from "../design/categories.ts";
+import { CATEGORIES, CATEGORY_IDS, type CategoryChoice } from "./categories.ts";
 import type { Project } from "./project.ts";
 
 export type Filters = { query: string; category: CategoryChoice; tag: string | null };

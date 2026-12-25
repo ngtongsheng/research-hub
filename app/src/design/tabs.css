@@ -1,0 +1,19 @@
+.ui-tabs {
+  display: flex;
+  gap: var(--gap-chips);
+}
+
+.ui-tabs-tab {
+  height: 40px;
+  padding: 0 16px;
+  border: var(--border-control) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--text-label);
+  font-weight: var(--weight-label);
+}
+
+.ui-tabs-tab[aria-current="page"] {
+  background: var(--ink);
+  color: var(--ink-inverse);
+}
