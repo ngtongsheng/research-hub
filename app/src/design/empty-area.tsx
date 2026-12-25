@@ -1,20 +1,24 @@
-// Stands where there is nothing to show. Goes in a `Card`.
+// Stands where there is nothing to show, in the middle of the room it is given.
 
+import { Stack } from "@ngtongsheng/design-system";
 import type { ReactNode } from "react";
 import "./base.css";
 import "./empty-area.css";
 
 interface EmptyAreaProps {
   title: string;
+  /** A quieter line under the title. */
+  hint?: string;
   /** The button that leads out of it. */
   action?: ReactNode;
 }
 
-export function EmptyArea({ title, action }: EmptyAreaProps) {
+export function EmptyArea({ title, hint, action }: EmptyAreaProps) {
   return (
-    <div className="ui-empty-area">
+    <Stack gap={8} align="center" className="ui-empty-area">
       <p className="ui-empty-area-title">{title}</p>
+      {hint && <p className="ui-empty-area-hint">{hint}</p>}
       {action}
-    </div>
+    </Stack>
   );
 }

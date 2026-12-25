@@ -1,13 +1,15 @@
 .ui-empty-area {
-  display: grid;
-  place-content: center;
-  gap: var(--gap-wide);
-  padding: 6px;
+  flex: 1;
+  justify-content: center;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .ui-empty-area-title {
-  margin: 0;
-  font-size: var(--text-empty);
+  font-size: var(--text-large);
   font-weight: var(--weight-label);
+}
+
+.ui-empty-area-hint {
+  color: var(--ink-soft);
 }

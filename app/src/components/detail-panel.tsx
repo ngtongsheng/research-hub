@@ -1,4 +1,4 @@
-import { Button } from "../design/button.tsx";
+import { Button } from "@ngtongsheng/design-system";
 import { Caption } from "../design/caption.tsx";
 import { Card } from "../design/card.tsx";
 import { Heading } from "../design/heading.tsx";
@@ -42,10 +42,8 @@ export function DetailPanel({ project, activeTag, onTagClick, onOpen, onOpenNote
         </div>
       )}
       <div className="detail-panel-actions">
-        <Button onClick={onOpen}>{new URL(url).hostname === "github.com" ? "Open on GitHub" : "Open page"}</Button>
-        <Button tone="outline" onClick={onOpenNote}>
-          Open note
-        </Button>
+        <Button label={new URL(url).hostname === "github.com" ? "Open on GitHub" : "Open page"} wide onClick={onOpen} />
+        <Button label="Open note" tone="white" wide onClick={onOpenNote} />
       </div>
     </Card>
   );

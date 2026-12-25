@@ -13,12 +13,6 @@
   min-width: 0;
 }
 
-/* "Sync all": one width for both of its labels. */
-.github-projects-sync {
-  display: grid;
-  width: var(--width-sync);
-}
-
 .shelf {
   position: relative;
   flex: 1;

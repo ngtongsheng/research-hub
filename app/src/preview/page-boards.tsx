@@ -61,7 +61,7 @@ export const PAGE_DRAWN: Record<BoardName, string> = {
   page: "main aside",
   "page-small": "main aside",
   "page-nothing-to-show": 'main [role="alert"]',
-  "page-syncing": ":has(main aside) header button:disabled",
+  "page-syncing": ':has(main aside) header button[aria-busy="true"]',
   "page-synced": 'main:has(aside) [role="status"] p',
   "page-sync-failed": 'main:has(aside) [role="alert"]',
 };

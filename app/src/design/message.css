@@ -1,0 +1,10 @@
+.ui-message-lines {
+  max-height: var(--height-message);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* A line keeps its own height, so that they scroll rather than shrink. */
+.ui-message-lines > * {
+  flex-shrink: 0;
+}

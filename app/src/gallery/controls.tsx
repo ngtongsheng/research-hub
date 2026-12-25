@@ -1,12 +1,8 @@
 // What can be pressed or typed into, and the drawings.
 
-import { useState } from "react";
-import { Button } from "../design/button.tsx";
 import { Card } from "../design/card.tsx";
 import { FilterChip } from "../design/filter-chip.tsx";
 import { ICON_NAMES, Icon } from "../design/icon.tsx";
-import { SearchField } from "../design/search-field.tsx";
-import { Tabs } from "../design/tabs.tsx";
 import { Tag } from "../design/tag.tsx";
 import { CATEGORY_IDS, type CategoryChoice, categoryOf } from "../projects/categories.ts";
 import { State, States } from "./state.tsx";
@@ -15,61 +11,6 @@ const CHOICES: readonly CategoryChoice[] = ["all", ...CATEGORY_IDS];
 const LONG_TAG = "a-tag-that-is-much-longer-than-tags-tend-to-be";
 
 const nothing = () => {};
-
-export function ButtonStates() {
-  return (
-    <States>
-      <State name="black">
-        <Button>Sync all</Button>
-      </State>
-      <State name="black, disabled">
-        <Button disabled>Syncing…</Button>
-      </State>
-      <State name="outline">
-        <Button tone="outline">Open note</Button>
-      </State>
-      <State name="outline, disabled">
-        <Button tone="outline" disabled>
-          Open note
-        </Button>
-      </State>
-    </States>
-  );
-}
-
-const PAGES = [
-  { id: "projects", label: "GitHub projects" },
-  { id: "sample", label: "Another page" },
-] as const;
-
-export function TabsStates() {
-  const [page, setPage] = useState<(typeof PAGES)[number]["id"]>("projects");
-  return (
-    <States>
-      <State name="two pages">
-        <Tabs label="Pages" options={PAGES} value={page} onPick={setPage} />
-      </State>
-      <State name="one page">
-        <Tabs label="Only page" options={PAGES.slice(0, 1)} value="projects" onPick={nothing} />
-      </State>
-    </States>
-  );
-}
-
-export function SearchFieldStates() {
-  const [empty, setEmpty] = useState("");
-  const [filled, setFilled] = useState("claude code");
-  return (
-    <States>
-      <State name="empty" width={420}>
-        <SearchField label="Search, empty" value={empty} placeholder="name, tag or overview" onChange={setEmpty} />
-      </State>
-      <State name="filled" width={420}>
-        <SearchField label="Search, filled" value={filled} placeholder="name, tag or overview" onChange={setFilled} />
-      </State>
-    </States>
-  );
-}
 
 export function FilterChipStates() {
   return (

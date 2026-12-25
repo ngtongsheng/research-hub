@@ -31,8 +31,6 @@
 
   --text-tag: var(--text-small);
   --text-label: var(--text-body);
-  --text-input: var(--text-body);
-  --text-empty: var(--text-large);
   --text-name: var(--text-large);
   --text-page: var(--text-title);
   --weight-text: var(--weight-body);
@@ -51,5 +49,5 @@
 
   --width-search: 420px;
   --width-sidebar: 396px;
-  --width-sync: 120px;
+  --height-message: 120px;
 }

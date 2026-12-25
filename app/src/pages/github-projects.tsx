@@ -1,14 +1,11 @@
-import { AppShell, Grid, Stack, type WindowActions } from "@ngtongsheng/design-system";
+import { AppShell, Button, Card, Grid, Stack, TextField, type WindowActions } from "@ngtongsheng/design-system";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DetailPanel } from "../components/detail-panel.tsx";
 import { FilterBox } from "../components/filter-box.tsx";
-import { Button } from "../design/button.tsx";
-import { Card } from "../design/card.tsx";
 import { EmptyArea } from "../design/empty-area.tsx";
-import { Notice } from "../design/notice.tsx";
+import { Message } from "../design/message.tsx";
 import { ProjectCard } from "../design/project-card.tsx";
-import { SearchField } from "../design/search-field.tsx";
 import { categoryOf } from "../projects/categories.ts";
 import { type Filters, filterProjects, NO_FILTERS, selectProject } from "../projects/filter.ts";
 import { formatStars } from "../projects/format-stars.ts";
@@ -51,7 +48,7 @@ function useVault(load: () => Promise<LoadedProjects>) {
 
 type Sync = { status: "idle" | "running" } | { status: "done"; lines: string[] } | { status: "failed"; reason: string };
 
-/** One run of "Sync all" and its outcome, kept until the next one. */
+/** One run of "Sync all" and its outcome, kept until it is closed or the next one. */
 function useSync(run: () => Promise<string[]>, onEnd: () => void) {
   const [sync, setSync] = useState<Sync>({ status: "idle" });
   const start = () => {
@@ -64,7 +61,8 @@ function useSync(run: () => Promise<string[]>, onEnd: () => void) {
       )
       .finally(onEnd);
   };
-  return { sync, start };
+  const dismiss = () => setSync({ status: "idle" });
+  return { sync, start, dismiss };
 }
 
 interface GithubProjectsProps {
@@ -75,7 +73,7 @@ interface GithubProjectsProps {
 
 export function GithubProjects({ load = loadProjects, runSync = syncAll }: GithubProjectsProps) {
   const { vault, reload } = useVault(load);
-  const { sync, start } = useSync(runSync, reload);
+  const { sync, start, dismiss } = useSync(runSync, reload);
   const [filters, setFilters] = useState(NO_FILTERS);
   const [selected, setSelected] = useState<string | null>(null);
   const [openFailure, setOpenFailure] = useState<string | null>(null);
@@ -88,18 +86,16 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
   const tools = (
     <>
       <search className="github-projects-search">
-        <SearchField
+        <TextField
+          size="small"
+          icon="search"
           label="Search"
-          value={filters.query}
-          onChange={(query) => setFilters({ ...filters, query })}
           placeholder="name, tag or overview"
+          value={filters.query}
+          onChange={(event) => setFilters({ ...filters, query: event.target.value })}
         />
       </search>
-      <div className="github-projects-sync">
-        <Button onClick={start} disabled={sync.status === "running"}>
-          {sync.status === "running" ? "Syncing…" : "Sync all"}
-        </Button>
-      </div>
+      <Button size="small" label="Sync all" busy={sync.status === "running"} onClick={start} />
     </>
   );
 
@@ -107,25 +103,26 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
     <AppShell name="Research hub" windowActions={windowActions} tools={tools}>
       <Stack gap={16} className="github-projects">
         <Stack gap={8} className="github-projects-status" role="status">
-          {sync.status === "done" &&
-            sync.lines.map((line) => (
-              <Notice key={line} tone="done">
-                {line}
-              </Notice>
-            ))}
+          {sync.status === "done" && <Message tone="done" title="Synced" lines={sync.lines} onClose={dismiss} />}
         </Stack>
-        {sync.status === "failed" && <Notice tone="error">Sync failed: {sync.reason}</Notice>}
-        {openFailure && <Notice tone="error">Could not open: {openFailure}</Notice>}
-        {vault.status === "loading" && <Notice>Loading notes…</Notice>}
-        {vault.status === "failed" && <Notice tone="error">{vault.reason}</Notice>}
-        {vault.status === "missing" && <Notice>No vault folder at {vault.dir}</Notice>}
-        {vault.status === "found" && vault.errors.length > 0 && (
-          <Notice tone="error">
-            Could not read {vault.errors.map(({ fileName, reason }) => `${fileName} (${reason})`).join(", ")}
-          </Notice>
+        {sync.status === "failed" && (
+          <Message tone="failed" title="Sync failed" lines={[sync.reason]} onClose={dismiss} />
         )}
+        {openFailure && (
+          <Message tone="failed" title="Could not open" lines={[openFailure]} onClose={() => setOpenFailure(null)} />
+        )}
+        {vault.status === "failed" && <Message tone="failed" title="Could not read" lines={[vault.reason]} />}
+        {vault.status === "found" && vault.errors.length > 0 && (
+          <Message
+            tone="failed"
+            title="Could not read"
+            lines={vault.errors.map(({ fileName, reason }) => `${fileName} (${reason})`)}
+          />
+        )}
+        {vault.status === "loading" && <EmptyArea title="Loading notes…" />}
+        {vault.status === "missing" && <EmptyArea title="No vault folder at" hint={vault.dir} />}
         {vault.status === "found" && vault.projects.length === 0 && (
-          <Notice>No project notes to show in {vault.dir}</Notice>
+          <EmptyArea title="No project notes to show in" hint={vault.dir} />
         )}
         {vault.status === "found" && vault.projects.length > 0 && (
           <Shelf
@@ -193,10 +190,10 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
                 onOpenNote={() => onOpen(openNote(current.path))}
               />
             ) : (
-              <Card tone="surface">
+              <Card>
                 <EmptyArea
                   title="No project matches"
-                  action={<Button onClick={() => onFiltersChange(NO_FILTERS)}>Clear filters</Button>}
+                  action={<Button label="Clear filters" onClick={() => onFiltersChange(NO_FILTERS)} />}
                 />
               </Card>
             )}
