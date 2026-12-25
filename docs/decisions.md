@@ -113,3 +113,13 @@ CSS framework and no Storybook.
 Why: the same part names, props and token names in every app of the maintainer.
 
 Rejected: a shared component package.
+
+Replaced by: 2026-12-25 · The app is built from the design library.
+
+## 2026-12-25 · The app is built from the design library
+Tokens, shared parts, the window shell and the design check come from `@ngtongsheng/design-system`. Only parts for this
+app's own jobs stay in `app/src/design/`, and the ten category colours stay this app's own. Light only.
+
+Why: the maintainer's apps share one approved look, and a shared part is fixed in one place.
+
+Rejected: the same parts copied into every app.

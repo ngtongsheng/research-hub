@@ -12,15 +12,20 @@ extension  ->  Downloads/research-inbox/  ->  sync script (~/friday)  ->  vault 
 ## Parts
 - `app/src/`: the React interface. `projects/` reads, parses and filters notes, holds the categories and words the sync
   result. `pages/` draws the page and `components/` the pieces of it that know the app's data (filters, details).
-- `app/src/design/`: the tokens and the parts both draw from, one `.tsx` and one `.css` each. Rules:
+- `@ngtongsheng/design-system`: the design library, installed from the git tag in `app/package.json` and compiled with
+  the app. It gives the tokens, base styles and font, the layout (`Stack`, `Grid`), the shared parts and the design
+  check.
+- The shell is the library's `AppShell`: a bar with the app's name, search, "Sync all" and the window buttons, over the
+  page. The window has no system title bar (`tauri.conf.json`); the bar drags it.
+- `app/src/design/`: only what the library lacks, as own values and parts, one `.tsx` and one `.css` each. Rules:
   [app-standard.md](app-standard.md). Look and list of parts: [design.md](design.md).
 - `app/src/gallery/` with `app/gallery.html`: every part in every state.
 - `app/src/preview/` with `app/preview.html`: the screens on invented data, listed in `app/screens.json`.
   `pnpm -C app screenshots <folder>` saves a picture of each, with `--gallery` of each part.
 - `app/src-tauri/`: the Tauri side, the only part of the app that touches files or starts programs. It has two
   commands and neither takes an argument: `read_project_notes` returns the raw text of the project notes, and
-  `sync_all` runs the sync script. The window may open only `https` pages and `obsidian://open` links
-  (`capabilities/default.json`).
+  `sync_all` runs the sync script. The window may open only `https` pages and `obsidian://open` links, and may close,
+  minimise, maximise and drag itself (`capabilities/default.json`).
 - `extension/content/`: one adapter per site (Threads, Facebook, Reddit) finds posts and reads what is already on the
   page. `save-button.js` puts the button on each post and reacts only to a real click.
 - `extension/background.js`: takes the read post, checks and clips it (`post-file.js`) and downloads it. Images come

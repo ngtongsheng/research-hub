@@ -27,3 +27,4 @@ does them.
 5. The main button of a project opens its page in the browser.
 6. "Sync all" in the installed app shows a result and opens no console window.
 7. Mac: the app started from Finder can run "Sync all".
+8. Windows and Mac: the window drags by its top bar, and Minimise, Maximise and Close work.

@@ -33,7 +33,8 @@ Global rules apply (`~/.agents/AGENTS.md`).
 - `bash scripts/check.sh`: install, Biome (app), design check, Biome (extension), extension unit and headless Chrome
   tests, typecheck, app tests, build, `cargo fmt --check`, clippy. CI runs it on Windows; the Chrome tests need an
   installed Chrome.
-- `pnpm -C app check:design`: values and controls outside `app/src/design/` ([docs/app-standard.md](docs/app-standard.md)).
+- `pnpm -C app check:design`: the design library's check of margins, gaps, colours, sizes and controls
+  ([docs/app-standard.md](docs/app-standard.md)).
 - `pnpm -C app gallery`: every part in every state.
 - `pnpm -C app screenshots <folder>`: pictures of the screens; `--gallery` of the parts.
 - `bash scripts/smoke.sh`: build and open the app once on invented data. `bash scripts/install.sh`: build and install it.

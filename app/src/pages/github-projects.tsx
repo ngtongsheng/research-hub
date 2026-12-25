@@ -179,7 +179,7 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
           </Grid>
         </div>
         <aside className="shelf-sidebar">
-          <Stack gap={8}>
+          <Stack gap={16}>
             <FilterBox projects={projects} filters={filters} onFiltersChange={onFiltersChange} onTagClick={toggleTag} />
             {current ? (
               <DetailPanel
