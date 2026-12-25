@@ -50,6 +50,8 @@ Why: a real design system with reusable components was wanted.
 
 Rejected: Tailwind with shadcn; Storybook.
 
+Replaced by: 2026-12-25 · The app follows the app standard of `project-template`.
+
 ## 2026-12-24 · The app only reads the vault
 Category and tags are fixed in the note itself, through "Open note".
 
@@ -102,3 +104,12 @@ No GitHub downloads, changelog, security or contributing notes.
 Why: this is a personal tool.
 
 Rejected: a full release process.
+
+## 2026-12-25 · The app follows the app standard of `project-template`
+Parts in `app/src/design/`, a gallery of every part in every state, screens on invented data and a design check in
+`scripts/check.sh`. Rules in `docs/app-standard.md`; the look stays this app's own, in `docs/design.md`. Still no
+CSS framework and no Storybook.
+
+Why: the same part names, props and token names in every app of the maintainer.
+
+Rejected: a shared component package.

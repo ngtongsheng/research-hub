@@ -1,21 +1,14 @@
 .app {
-  padding: 0 16px 16px;
+  padding: 0 var(--pad-window) var(--pad-window);
 }
 
 .app-header {
   display: flex;
   align-items: center;
-  gap: 14px;
-  height: 60px;
-
-  h1 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
+  gap: var(--gap-header);
+  height: var(--size-header);
 
   nav {
-    margin-left: 10px;
+    margin-left: var(--gap-group);
   }
 }

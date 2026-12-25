@@ -1,0 +1,10 @@
+.filter-box-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-chips);
+
+  & + & {
+    padding-top: var(--gap-group);
+    border-top: var(--border-control) solid var(--divider);
+  }
+}

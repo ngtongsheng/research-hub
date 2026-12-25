@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 
 pnpm --dir app install --frozen-lockfile
 pnpm --dir app check
+pnpm --dir app check:design
 pnpm --dir app exec biome check --config-path=. ../extension
 node --test extension/test/*.test.mjs
 node --test extension/test/*.e2e.mjs # needs an installed Chrome; CHROME overrides the path

@@ -47,6 +47,11 @@ const SCRIPT_FONT_KEY = /(?<![\w-])(fontSize|fontFamily|font-size|font-family|fo
 const LENGTH = /(?<![\w#.-])-?(?:\d*\.)?\d+(?:px|rem|em)(?![\w-])/gi;
 /** In a script a length may also follow a placeholder, as in `${size}px`. */
 const SCRIPT_LENGTH = /(?:(?<![\w#.-])-?(?:\d*\.)?\d+|(?<=\}))(?:px|rem|em)(?![\w-])/gi;
+/** `0px` is no size of the design, and `calc()` and `min()` need the unit. */
+const ZERO_LENGTH = /^-?[0.]+[a-z]/i;
+/** `setProperty("--name", \`${measured}px\`)` hands CSS a size found while the app runs. */
+const MEASURED_VALUE = /^\$\{[^}]*\}px$/;
+const PROPERTY_SETTER = /\.setProperty\(\s*(["'`])--[\w-]+\1\s*,\s*$/;
 const STYLE_OBJECT = /(?<![\w-])style=\{|:\s*CSSProperties\s*=\s*\{/g;
 const STYLE_KEY = /(?<![\w$.-])([a-zA-Z]+)\s*:/g;
 /** React adds px to a bare number in a style, except for these. `fontSize` is left to the font rule. */
@@ -225,7 +230,8 @@ function cssStrays(source, sized) {
   const { code, bare } = readCss(source);
 
   // The whole file, so that a length in an at-rule counts too.
-  const found = sized ? [...bare.matchAll(LENGTH)].map((match) => ({ index: match.index, value: match[0] })) : [];
+  const lengths = sized ? [...bare.matchAll(LENGTH)].filter((match) => !ZERO_LENGTH.test(match[0])) : [];
+  const found = lengths.map((match) => ({ index: match.index, value: match[0] }));
   for (const [selector, text] of [
     [PART_SELECTOR, bare],
     [PART_ATTRIBUTE, code],
@@ -255,7 +261,9 @@ function scriptStrays(source, sized) {
 
   if (sized) {
     for (const { start, text } of strings) {
+      if (MEASURED_VALUE.test(text) && PROPERTY_SETTER.test(code.slice(0, start))) continue;
       for (const length of text.matchAll(SCRIPT_LENGTH)) {
+        if (ZERO_LENGTH.test(length[0])) continue;
         found.push({ index: start + 1 + length.index, value: length[0] });
       }
     }

@@ -1,4 +1,5 @@
-import { PageSwitcher } from "./components/page-switcher.tsx";
+import { Heading } from "./design/heading.tsx";
+import { Tabs } from "./design/tabs.tsx";
 import { GithubProjects } from "./pages/github-projects.tsx";
 import type { LoadedProjects } from "./projects/load-projects.ts";
 import "./app.css";
@@ -16,8 +17,8 @@ export function App({ load, runSync }: AppProps) {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Research hub</h1>
-        <PageSwitcher pages={PAGES} current="github-projects" onSelect={() => {}} />
+        <Heading level="page">Research hub</Heading>
+        <Tabs label="Pages" options={PAGES} value="github-projects" onPick={() => {}} />
       </header>
       <GithubProjects load={load} runSync={runSync} />
     </div>

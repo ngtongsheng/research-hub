@@ -1,18 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DetailPanel } from "../components/detail-panel.tsx";
-import { FilterChip } from "../components/filter-chip.tsx";
-import { PillButton } from "../components/pill-button.tsx";
-import { ProjectCard } from "../components/project-card.tsx";
-import { SearchBox } from "../components/search-box.tsx";
+import { FilterBox } from "../components/filter-box.tsx";
+import { Button } from "../design/button.tsx";
+import { Card } from "../design/card.tsx";
+import { EmptyArea } from "../design/empty-area.tsx";
+import { Notice } from "../design/notice.tsx";
+import { ProjectCard } from "../design/project-card.tsx";
+import { SearchField } from "../design/search-field.tsx";
 import { categoryOf } from "../projects/categories.ts";
-import {
-  categoryCounts,
-  type Filters,
-  filterProjects,
-  NO_FILTERS,
-  selectProject,
-  tagCounts,
-} from "../projects/filter.ts";
+import { type Filters, filterProjects, NO_FILTERS, selectProject } from "../projects/filter.ts";
+import { formatStars } from "../projects/format-stars.ts";
 import { type LoadedProjects, loadProjects } from "../projects/load-projects.ts";
 import { openNote, openPage } from "../projects/open.ts";
 import type { Project } from "../projects/project.ts";
@@ -83,47 +80,40 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
   return (
     <main className="github-projects">
       <search className="github-projects-toolbar">
-        <SearchBox
-          value={filters.query}
-          onChange={(query) => setFilters({ ...filters, query })}
-          placeholder="name, tag or overview"
-        />
-        <PillButton onClick={start} disabled={sync.status === "running"}>
-          {sync.status === "running" ? "Syncing…" : "Sync all"}
-        </PillButton>
+        <div className="github-projects-search">
+          <SearchField
+            label="Search"
+            value={filters.query}
+            onChange={(query) => setFilters({ ...filters, query })}
+            placeholder="name, tag or overview"
+          />
+        </div>
+        <div className="github-projects-sync">
+          <Button onClick={start} disabled={sync.status === "running"}>
+            {sync.status === "running" ? "Syncing…" : "Sync all"}
+          </Button>
+        </div>
       </search>
       <div role="status">
         {sync.status === "done" &&
           sync.lines.map((line) => (
-            <p key={line} className="github-projects-notice">
+            <Notice key={line} tone="done">
               {line}
-            </p>
+            </Notice>
           ))}
       </div>
-      {sync.status === "failed" && (
-        <p className="github-projects-notice" role="alert">
-          Sync failed: {sync.reason}
-        </p>
-      )}
-      {openFailure && (
-        <p className="github-projects-notice" role="alert">
-          Could not open: {openFailure}
-        </p>
-      )}
-      {vault.status === "loading" && <p className="github-projects-notice">Loading notes…</p>}
-      {vault.status === "failed" && (
-        <p className="github-projects-notice" role="alert">
-          {vault.reason}
-        </p>
-      )}
-      {vault.status === "missing" && <p className="github-projects-notice">No vault folder at {vault.dir}</p>}
+      {sync.status === "failed" && <Notice tone="error">Sync failed: {sync.reason}</Notice>}
+      {openFailure && <Notice tone="error">Could not open: {openFailure}</Notice>}
+      {vault.status === "loading" && <Notice>Loading notes…</Notice>}
+      {vault.status === "failed" && <Notice tone="error">{vault.reason}</Notice>}
+      {vault.status === "missing" && <Notice>No vault folder at {vault.dir}</Notice>}
       {vault.status === "found" && vault.errors.length > 0 && (
-        <p className="github-projects-notice" role="alert">
+        <Notice tone="error">
           Could not read {vault.errors.map(({ fileName, reason }) => `${fileName} (${reason})`).join(", ")}
-        </p>
+        </Notice>
       )}
       {vault.status === "found" && vault.projects.length === 0 && (
-        <p className="github-projects-notice">No project notes to show in {vault.dir}</p>
+        <Notice>No project notes to show in {vault.dir}</Notice>
       )}
       {vault.status === "found" && vault.projects.length > 0 && (
         <Shelf
@@ -153,48 +143,30 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
   const shown = filterProjects(projects, filters);
   const current = selectProject(shown, selected);
   const toggleTag = (tag: string) => onFiltersChange({ ...filters, tag: filters.tag === tag ? null : tag });
-  const tags = tagCounts(projects, filters.tag);
 
   return (
     <div className="shelf">
       <div className="shelf-cards">
-        {shown.map((project) => (
-          <ProjectCard
-            key={project.path}
-            project={project}
-            selected={project === current}
-            onSelect={() => onSelect(project.path)}
-          />
-        ))}
+        {shown.map((project) => {
+          const { label, tone, icon } = categoryOf(project.category);
+          return (
+            <ProjectCard
+              key={project.path}
+              name={project.name}
+              summary={project.summary}
+              tone={tone}
+              icon={icon}
+              iconLabel={label}
+              stars={project.stars === null ? undefined : formatStars(project.stars)}
+              tags={project.tags}
+              selected={project === current}
+              onPick={() => onSelect(project.path)}
+            />
+          );
+        })}
       </div>
       <aside className="shelf-sidebar" ref={measureHeight}>
-        <section className="shelf-filters" aria-label="Filters">
-          <div>
-            {categoryCounts(projects).map(({ category, count }) => (
-              <FilterChip
-                key={category}
-                category={category}
-                label={categoryOf(category).label}
-                count={count}
-                pressed={filters.category === category}
-                onClick={() => onFiltersChange({ ...filters, category })}
-              />
-            ))}
-          </div>
-          {tags.length > 0 && (
-            <div>
-              {tags.map(({ tag, count }) => (
-                <FilterChip
-                  key={tag}
-                  label={tag}
-                  count={count}
-                  pressed={filters.tag === tag}
-                  onClick={() => toggleTag(tag)}
-                />
-              ))}
-            </div>
-          )}
-        </section>
+        <FilterBox projects={projects} filters={filters} onFiltersChange={onFiltersChange} onTagClick={toggleTag} />
         {current ? (
           <DetailPanel
             project={current}
@@ -204,10 +176,12 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
             onOpenNote={() => onOpen(openNote(current.path))}
           />
         ) : (
-          <section className="shelf-no-match">
-            <p>No project matches</p>
-            <PillButton onClick={() => onFiltersChange(NO_FILTERS)}>Clear filters</PillButton>
-          </section>
+          <Card tone="surface">
+            <EmptyArea
+              title="No project matches"
+              action={<Button onClick={() => onFiltersChange(NO_FILTERS)}>Clear filters</Button>}
+            />
+          </Card>
         )}
       </aside>
     </div>

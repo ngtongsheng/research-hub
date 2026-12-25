@@ -117,6 +117,8 @@ When the app has one of these roles, the token has this name:
 
 - Outside `src/design/`: no colour, font size, font family or length; no raw `button`, `input`, `select`, `textarea`, `dialog` or
   `progress`; no `ui-` selector. The gallery may use lengths and raw controls.
+- Not a length of the design: zero (`var(--name, 0px)`), and a measured size that a script hands to CSS with
+  `setProperty("--name", …)`.
 - Inside `src/design/`: a part has its CSS file, every class starts with `ui-`, and colours are only in `tokens.css`.
 - `tokens.css` has every name of the first list, and every `var(--name)` in `src/` exists.
 

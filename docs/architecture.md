@@ -10,10 +10,13 @@ extension  ->  Downloads/research-inbox/  ->  sync script (~/friday)  ->  vault 
 ```
 
 ## Parts
-- `app/src/`: the React interface. `projects/` reads, parses and filters notes and words the sync result, `pages/` and
-  `components/` draw them, `design/` holds the tokens and the category list.
-- `app/src/preview/` with `app/preview.html`: a gallery of components and pages on sample data.
-  `pnpm -C app screenshot <out dir>` saves a picture of each board.
+- `app/src/`: the React interface. `projects/` reads, parses and filters notes, holds the categories and words the sync
+  result. `pages/` draws the page and `components/` the pieces of it that know the app's data (filters, details).
+- `app/src/design/`: the tokens and the parts both draw from, one `.tsx` and one `.css` each. Rules:
+  [app-standard.md](app-standard.md). Look and list of parts: [design.md](design.md).
+- `app/src/gallery/` with `app/gallery.html`: every part in every state.
+- `app/src/preview/` with `app/preview.html`: the screens on invented data, listed in `app/screens.json`.
+  `pnpm -C app screenshots <folder>` saves a picture of each, with `--gallery` of each part.
 - `app/src-tauri/`: the Tauri side, the only part of the app that touches files or starts programs. It has two
   commands and neither takes an argument: `read_project_notes` returns the raw text of the project notes, and
   `sync_all` runs the sync script. The window may open only `https` pages and `obsidian://open` links
@@ -33,7 +36,7 @@ comes from the web: treat it as untrusted data.
 
 The app reads `research/projects/*.md` under `~/vault`, or under `VAULT_ROOT`, at start, when the window regains focus
 and after a sync. A note it cannot use (no frontmatter, no web address in `url`) is named on the page and left out. The
-category ids in `app/src/design/categories.ts` follow the note format; an unknown one shows as "Other".
+category ids in `app/src/projects/categories.ts` follow the note format; an unknown one shows as "Other".
 
 ### Inbox
 The extension saves one folder per post, `research-inbox/<site>-<post id>/`, in Chrome's download folder: the images

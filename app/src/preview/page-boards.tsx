@@ -46,7 +46,9 @@ const WITH_WAITING_POSTS = JSON.stringify({
 
 // A screenshot cannot click, so these boards press "Sync all" themselves.
 const pressSync = (board: HTMLDivElement | null) =>
-  board?.querySelector<HTMLButtonElement>(".github-projects-toolbar > .pill-button > button")?.click();
+  Array.from(board?.querySelectorAll("button") ?? [])
+    .find((button) => button.textContent === "Sync all")
+    ?.click();
 
 const pressed = (runSync: () => Promise<string[]>) => () => (
   <div ref={pressSync}>
@@ -54,8 +56,8 @@ const pressed = (runSync: () => Promise<string[]>) => () => (
   </div>
 );
 
-/** What a page board shows once its notes are read and, where it presses "Sync all", the run got that far. */
-export const PAGE_DRAWN: Partial<Record<BoardName, string>> = {
+/** What a board shows once its notes are read and, where it presses "Sync all", the run got that far. */
+export const PAGE_DRAWN: Record<BoardName, string> = {
   page: ".app aside",
   "page-nothing-to-show": '.app [role="alert"]',
   "page-syncing": ".app:has(aside) search button:disabled",
@@ -75,4 +77,4 @@ export const PAGE_BOARDS = {
       ),
     ),
   ),
-} satisfies Partial<Record<BoardName, ComponentType>>;
+} satisfies Record<BoardName, ComponentType>;

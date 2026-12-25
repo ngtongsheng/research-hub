@@ -1,19 +1,5 @@
-// Board names: `preview.html?board=<name>` shows one. The screens among them are sized in `screens.json`.
+// The screens: `preview.html?board=<name>` shows one. `screens.json` gives each its size.
 
-export const BOARDS = [
-  "category-icons",
-  "search-box",
-  "filter-chips",
-  "page-switcher",
-  "pill-button",
-  "project-cards",
-  "project-card-edge-cases",
-  "detail-panel",
-  "page",
-  "page-nothing-to-show",
-  "page-syncing",
-  "page-synced",
-  "page-sync-failed",
-] as const;
+export const BOARDS = ["page", "page-nothing-to-show", "page-syncing", "page-synced", "page-sync-failed"] as const;
 
 export type BoardName = (typeof BOARDS)[number];
