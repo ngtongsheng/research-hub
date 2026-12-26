@@ -1,8 +1,6 @@
-import { Button, Stack } from "@ngtongsheng/design-system";
+import { Button, Heading, Paragraph, Stack } from "@ngtongsheng/design-system";
 import { CategoryPanel } from "../design/category-panel.tsx";
-import { Heading } from "../design/heading.tsx";
 import { star } from "../design/icon.tsx";
-import { Paragraph } from "../design/paragraph.tsx";
 import { Tag } from "../design/tag.tsx";
 import { categoryOf } from "../projects/categories.ts";
 import { formatStars } from "../projects/format-stars.ts";
@@ -23,8 +21,8 @@ export function DetailPanel({ project, activeTag, onTagClick, onOpen, onOpenNote
   const facts = [
     owner,
     starCount && (
-      <span key="stars" role="img" aria-label={`${starCount} stars`}>
-        {star} {starCount}
+      <span key="stars" role="img" aria-label={`${starCount} stars`} style={{ whiteSpace: "nowrap" }}>
+        {star}&nbsp;{starCount}
       </span>
     ),
     license,
@@ -33,10 +31,12 @@ export function DetailPanel({ project, activeTag, onTagClick, onOpen, onOpenNote
   return (
     <CategoryPanel tone={tone} icon={icon} title={label} label="Selected project">
       <Stack gap={8}>
-        <Heading>{name}</Heading>
+        <Heading level={2} size="display">
+          {name}
+        </Heading>
         <Paragraph>{facts.flatMap((fact, place) => (place === 0 ? [fact] : [" · ", fact]))}</Paragraph>
       </Stack>
-      {about && <Paragraph>{about}</Paragraph>}
+      {about && <Paragraph keepLines>{about}</Paragraph>}
       {tags.length > 0 && (
         <Stack direction="row" gap={8} align="start" wrap>
           {tags.map((tag) => (

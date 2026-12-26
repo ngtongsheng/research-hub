@@ -2,18 +2,19 @@ import {
   AppShell,
   Button,
   Card,
+  EmptyArea,
   Grid,
   Message,
+  Paragraph,
   Stack,
   TextField,
   type WindowActions,
 } from "@ngtongsheng/design-system";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useCallback, useEffect, useRef, useState } from "react";
+import mark from "../../src-tauri/icons/icon.svg";
 import { DetailPanel } from "../components/detail-panel.tsx";
 import { FilterBox } from "../components/filter-box.tsx";
-import { EmptyArea } from "../design/empty-area.tsx";
-import { Paragraph } from "../design/paragraph.tsx";
 import { ProjectCard } from "../design/project-card.tsx";
 import { categoryOf } from "../projects/categories.ts";
 import { type Filters, filterProjects, NO_FILTERS, selectProject } from "../projects/filter.ts";
@@ -113,7 +114,12 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
   );
 
   return (
-    <AppShell name="Research hub" windowActions={windowActions} tools={tools}>
+    <AppShell
+      name="Research hub"
+      logo={<img src={mark} width={32} height={32} alt="" />}
+      windowActions={windowActions}
+      tools={tools}
+    >
       <Stack gap={16} className="github-projects">
         <Stack gap={8} className="github-projects-status" role="status">
           {sync.status === "done" && !sync.hasFailures && (

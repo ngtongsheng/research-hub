@@ -1,4 +1,5 @@
-// The app's own drawings, which the library has no icon for. The part that shows one sizes it.
+// The app's own drawings, which the library has no icon for. The part that shows one sizes it, except the star,
+// which also stands in a line of text.
 
 import { Drawing } from "@ngtongsheng/design-system";
 
@@ -13,4 +14,6 @@ export const microphone = (
 );
 export const video = <Drawing path="M4 5h16v14H4zM10 9l5 3-5 3z" />;
 export const appWindow = <Drawing path="M4 5h16v14H4zM4 9h16" />;
-export const star = <Drawing path="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7-5.9-3.4-5.9 3.4 1.3-6.7L2.5 9.5l6.6-.8z" />;
+export const star = (
+  <Drawing path="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7-5.9-3.4-5.9 3.4 1.3-6.7L2.5 9.5l6.6-.8z" size={16} />
+);
