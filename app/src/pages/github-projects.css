@@ -14,31 +14,17 @@
 }
 
 .shelf {
-  position: relative;
   flex: 1;
   min-height: 0;
 }
 
-/* Each column scrolls and cuts off what leaves it, so it keeps room for a focus ring; the row reaches out by as much. */
-.shelf-row {
-  position: absolute;
-  inset: calc(-1 * var(--focus-room));
-}
-
-.shelf-cards,
-.shelf-sidebar {
-  padding: var(--focus-room);
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--track-off) transparent;
-}
-
 .shelf-cards {
   flex: 1;
-  min-width: 0;
 }
 
 .shelf-sidebar {
+  display: flex;
   flex: none;
-  width: calc(var(--width-sidebar) + 2 * var(--focus-room));
+  flex-direction: column;
+  width: var(--width-sidebar);
 }

@@ -129,3 +129,12 @@ The icon is the "Shelf" drawing of the logo system that the maintainer's apps sh
 the source; the other files there come from it with `tauri icon`.
 
 Why: one logo system gives these apps one look, and one source file keeps every size the same drawing.
+
+## 2026-12-26 · The app takes over more of the design library
+The app is on library `v0.6.0`. Its own copies of `Heading`, `Paragraph` and `EmptyArea` are dropped for the
+library's, and both columns of the page scroll in the library's `ScrollArea`. A release on GitHub holds notes and no
+files, so "No published builds" stands.
+
+Why: a part the library has is fixed in one place. The notes of a release say which checks were skipped.
+
+Rejected: own copies under other names; the browser's scroll bar; an installer attached to a release.

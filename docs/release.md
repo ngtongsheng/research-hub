@@ -11,7 +11,9 @@ Run them in this order. Stop at the first one that fails.
 4. Smoke test: `bash scripts/smoke.sh`.
 5. Manual list below, when the change touches one of its checks.
 6. Tag: merge `dev` into `main`, push, then `git tag -a v1.2.3 -m "v1.2.3" origin/main` and `git push origin v1.2.3`.
-7. Install: nothing is published. On each computer, check out the tag, run `bash scripts/install.sh`, and reload the
+7. GitHub release: `gh release create v1.2.3 --verify-tag --title v1.2.3 --notes "..."`, with no files. The notes name
+   the manual checks that were skipped, and say `Mac: pending, not tested` when that is so.
+8. Install: nothing is published. On each computer, check out the tag, run `bash scripts/install.sh`, and reload the
    extension as in [Browser extension](../README.md#browser-extension).
 
 A pushed tag is never moved or reused; a fix gets the next patch version.

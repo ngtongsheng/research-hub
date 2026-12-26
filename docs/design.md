@@ -6,6 +6,8 @@ badges) comes from the library `@ngtongsheng/design-system`: its `README.md` in 
 
 ## Principles
 - No frames, shadows or lines between groups. Space and ground show what belongs together.
+- Cards side by side as separate groups are 16 apart, and so are the two columns. Chips, tags and a title with its line
+  are 8 apart.
 - Each category has one colour and one icon, the same on chip, card and details.
 - A message is green for a success and coral for a failure. It always says so in words, because categories use the same
   hues.
@@ -43,9 +45,6 @@ Other own values, in `app/src/design/tokens.css`:
 | Filter by category or tag | `FilterChip` | `label`, `count`, `on`, `onPick`; `tone` and `icon` for a category |
 | Tag in the details | `Tag` | `label`, `on`, `onFlip` |
 | Details on a category's ground | `CategoryPanel` | `tone`, `icon`, `title`, `label` |
-| Name of the shown project | `Heading` | its text |
-| Sentences, blank lines kept | `Paragraph` | one text |
-| Nothing to show | `EmptyArea` | `title`, `hint`, `action` |
 
 Icons only this app has are in `icon.tsx`, drawn with the library's `Drawing`.
 

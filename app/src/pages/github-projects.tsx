@@ -6,6 +6,7 @@ import {
   Grid,
   Message,
   Paragraph,
+  ScrollArea,
   Stack,
   TextField,
   type WindowActions,
@@ -202,30 +203,30 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
   const toggleTag = (tag: string) => onFiltersChange({ ...filters, tag: filters.tag === tag ? null : tag });
 
   return (
-    <div className="shelf">
-      <Stack direction="row" gap={8} className="shelf-row">
-        <div className="shelf-cards">
-          <Grid min={240} gap={8}>
-            {shown.map((project) => {
-              const { label, tone, icon } = categoryOf(project.category);
-              return (
-                <ProjectCard
-                  key={project.path}
-                  name={project.name}
-                  summary={project.summary}
-                  tone={tone}
-                  icon={icon}
-                  iconLabel={label}
-                  stars={project.stars === null ? undefined : formatStars(project.stars)}
-                  tags={project.tags}
-                  selected={project === current}
-                  onPick={() => onSelect(project.path)}
-                />
-              );
-            })}
-          </Grid>
-        </div>
-        <aside className="shelf-sidebar">
+    <Stack direction="row" gap={16} className="shelf">
+      <ScrollArea keepBar className="shelf-cards">
+        <Grid min={240} gap={16}>
+          {shown.map((project) => {
+            const { label, tone, icon } = categoryOf(project.category);
+            return (
+              <ProjectCard
+                key={project.path}
+                name={project.name}
+                summary={project.summary}
+                tone={tone}
+                icon={icon}
+                iconLabel={label}
+                stars={project.stars === null ? undefined : formatStars(project.stars)}
+                tags={project.tags}
+                selected={project === current}
+                onPick={() => onSelect(project.path)}
+              />
+            );
+          })}
+        </Grid>
+      </ScrollArea>
+      <aside className="shelf-sidebar">
+        <ScrollArea keepBar>
           <Stack gap={16}>
             <FilterBox projects={projects} filters={filters} onFiltersChange={onFiltersChange} onTagClick={toggleTag} />
             {current ? (
@@ -245,8 +246,8 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
               </Card>
             )}
           </Stack>
-        </aside>
-      </Stack>
-    </div>
+        </ScrollArea>
+      </aside>
+    </Stack>
   );
 }
