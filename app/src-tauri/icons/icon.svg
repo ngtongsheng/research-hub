@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <title>Research hub</title>
-  <!-- Three notes on a shelf: ink ground, category fills from design/tokens.css. -->
-  <rect x="32" y="32" width="960" height="960" rx="216" fill="#16211e"/>
-  <rect x="208" y="304" width="168" height="448" rx="40" fill="#93d3bd"/>
-  <rect x="416" y="208" width="168" height="544" rx="40" fill="#ffcb52"/>
-  <rect x="672" y="352" width="152" height="400" rx="40" fill="#a9c6f5" transform="rotate(-12 672 752)"/>
-  <rect x="160" y="776" width="704" height="56" rx="28" fill="#ffffff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><title>Research hub</title><rect width="1024" height="1024" rx="224" fill="#16211e"/><rect x="76" y="308" width="408" height="176" rx="88" transform="rotate(90 280 396)" fill="#93d3bd"/><rect x="308" y="308" width="408" height="176" rx="88" transform="rotate(90 512 396)" fill="#ffcb52"/><rect x="656" y="424" width="176" height="176" rx="88" transform="rotate(0 744 512)" fill="#a9c6f5"/><rect x="192" y="656" width="640" height="176" rx="88" transform="rotate(0 512 744)" fill="#ffffff"/></svg>

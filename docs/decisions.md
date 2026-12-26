@@ -123,3 +123,9 @@ app's own jobs stay in `app/src/design/`, and the ten category colours stay this
 Why: the maintainer's apps share one approved look, and a shared part is fixed in one place.
 
 Rejected: the same parts copied into every app.
+
+## 2026-12-26 · The app icon follows the shared logo system
+The icon is the "Shelf" drawing of the logo system that the maintainer's apps share. `app/src-tauri/icons/icon.svg` is
+the source; the other files there come from it with `tauri icon`.
+
+Why: one logo system gives these apps one look, and one source file keeps every size the same drawing.
