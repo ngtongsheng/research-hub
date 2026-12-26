@@ -14,8 +14,19 @@
 }
 
 .shelf {
+  display: flex;
   flex: 1;
   min-height: 0;
+}
+
+/* The kept scroll bar lies over the right edge of its column, so what is in the column stops short of it. Beside the
+   cards that room is also the 16 between the columns; the sidebar has no neighbour there and needs less. */
+.shelf-cards .shelf-content {
+  padding-right: var(--space-16);
+}
+
+.shelf-sidebar .shelf-content {
+  padding-right: var(--sidebar-bar-room);
 }
 
 .shelf-cards {
@@ -23,8 +34,10 @@
 }
 
 .shelf-sidebar {
+  --sidebar-bar-room: calc(var(--space-8) + var(--focus-room));
+
   display: flex;
   flex: none;
   flex-direction: column;
-  width: var(--width-sidebar);
+  width: calc(var(--width-sidebar) + var(--sidebar-bar-room));
 }

@@ -5,7 +5,6 @@ import {
   EmptyArea,
   Grid,
   Message,
-  Paragraph,
   ScrollArea,
   Stack,
   TextField,
@@ -157,12 +156,7 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
           <EmptyArea
             title="No vault folder"
             hint={vault.dir}
-            action={
-              <>
-                <Button label="Try again" tone="quiet" onClick={reload} />
-                <Paragraph>Set VAULT_ROOT to use another folder.</Paragraph>
-              </>
-            }
+            action={<Button label="Try again" tone="quiet" onClick={reload} />}
           />
         )}
         {vault.status === "found" && vault.projects.length === 0 && (
@@ -203,9 +197,9 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
   const toggleTag = (tag: string) => onFiltersChange({ ...filters, tag: filters.tag === tag ? null : tag });
 
   return (
-    <Stack direction="row" gap={16} className="shelf">
+    <div className="shelf">
       <ScrollArea keepBar className="shelf-cards">
-        <Grid min={240} gap={16}>
+        <Grid min={240} gap={16} className="shelf-content">
           {shown.map((project) => {
             const { label, tone, icon } = categoryOf(project.category);
             return (
@@ -227,7 +221,7 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
       </ScrollArea>
       <aside className="shelf-sidebar">
         <ScrollArea keepBar>
-          <Stack gap={16}>
+          <Stack gap={16} className="shelf-content">
             <FilterBox projects={projects} filters={filters} onFiltersChange={onFiltersChange} onTagClick={toggleTag} />
             {current ? (
               <DetailPanel
@@ -241,13 +235,13 @@ function Shelf({ projects, filters, onFiltersChange, selected, onSelect, onOpen 
               <Card>
                 <EmptyArea
                   title="No project matches"
-                  action={<Button label="Clear filters" tone="white" onClick={() => onFiltersChange(NO_FILTERS)} />}
+                  action={<Button label="Clear filters" tone="quiet" onClick={() => onFiltersChange(NO_FILTERS)} />}
                 />
               </Card>
             )}
           </Stack>
         </ScrollArea>
       </aside>
-    </Stack>
+    </div>
   );
 }
