@@ -152,7 +152,7 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
             hint={vault.dir}
             action={
               <>
-                <Button label="Try again" onClick={reload} />
+                <Button label="Try again" tone="quiet" onClick={reload} />
                 <Paragraph>Set VAULT_ROOT to use another folder.</Paragraph>
               </>
             }
@@ -162,7 +162,7 @@ export function GithubProjects({ load = loadProjects, runSync = syncAll }: Githu
           <EmptyArea
             title="No project notes to show in"
             hint={vault.dir}
-            action={<Paragraph>Notes are written by the /research skill and by Sync all.</Paragraph>}
+            action={<Button label="Sync all" tone="quiet" busy={sync.status === "running"} onClick={start} />}
           />
         )}
         {vault.status === "found" && vault.projects.length > 0 && (
